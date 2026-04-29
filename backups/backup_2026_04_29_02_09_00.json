@@ -1,0 +1,2392 @@
+[
+{
+  "model": "admin.logentry",
+  "pk": 1,
+  "fields": {
+    "action_time": "2026-04-06T15:23:03.309Z",
+    "user": 2,
+    "content_type": 7,
+    "object_id": "1",
+    "object_repr": "Роман",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 2,
+  "fields": {
+    "action_time": "2026-04-06T15:24:01.246Z",
+    "user": 2,
+    "content_type": 6,
+    "object_id": "1",
+    "object_repr": "Война и мир — Толстой Лев Николаевич",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 3,
+  "fields": {
+    "action_time": "2026-04-06T15:28:20.685Z",
+    "user": 2,
+    "content_type": 6,
+    "object_id": "1",
+    "object_repr": "Война и мир — Толстой Лев Николаевич",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"\\u041e\\u0441\\u0442\\u0430\\u0442\\u043e\\u043a\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 4,
+  "fields": {
+    "action_time": "2026-04-06T15:28:51.918Z",
+    "user": 2,
+    "content_type": 6,
+    "object_id": "1",
+    "object_repr": "Война и мир — Толстой Лев Николаевич",
+    "action_flag": 2,
+    "change_message": "[]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 5,
+  "fields": {
+    "action_time": "2026-04-06T22:39:13.967Z",
+    "user": 2,
+    "content_type": 11,
+    "object_id": "5",
+    "object_repr": "Test Test Test",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Active\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 6,
+  "fields": {
+    "action_time": "2026-04-06T22:39:50.800Z",
+    "user": 2,
+    "content_type": 11,
+    "object_id": "5",
+    "object_repr": "Test Test Test",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Active\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 7,
+  "fields": {
+    "action_time": "2026-04-06T23:54:29.067Z",
+    "user": 7,
+    "content_type": 10,
+    "object_id": "2",
+    "object_repr": "Администратор",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 8,
+  "fields": {
+    "action_time": "2026-04-07T00:49:38.768Z",
+    "user": 2,
+    "content_type": 6,
+    "object_id": "2",
+    "object_repr": "Твое сердце будет разбито — Анна Джейн",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 9,
+  "fields": {
+    "action_time": "2026-04-07T01:02:33.687Z",
+    "user": 2,
+    "content_type": 6,
+    "object_id": "1",
+    "object_repr": "Война и мир — Толстой Лев Николаевич",
+    "action_flag": 3,
+    "change_message": ""
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 10,
+  "fields": {
+    "action_time": "2026-04-07T01:08:02.272Z",
+    "user": 2,
+    "content_type": 7,
+    "object_id": "2",
+    "object_repr": "Сравнительная мифология",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 11,
+  "fields": {
+    "action_time": "2026-04-07T01:08:47.050Z",
+    "user": 2,
+    "content_type": 6,
+    "object_id": "3",
+    "object_repr": "Тысячеликий герой — Джозеф Кэмпбелл",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 12,
+  "fields": {
+    "action_time": "2026-04-07T01:34:51.748Z",
+    "user": 2,
+    "content_type": 6,
+    "object_id": "3",
+    "object_repr": "Тысячеликий герой — Джозеф Кэмпбелл",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"\\u0422\\u0438\\u043f \\u043e\\u0431\\u043b\\u043e\\u0436\\u043a\\u0438\", \"\\u041a\\u043e\\u043b\\u0438\\u0447\\u0435\\u0441\\u0442\\u0432\\u043e \\u0441\\u0442\\u0440\\u0430\\u043d\\u0438\\u0446\", \"\\u0412\\u0435\\u0441, \\u0433\", \"\\u0418\\u0437\\u0434\\u0430\\u0442\\u0435\\u043b\\u044c\\u0441\\u0442\\u0432\\u043e\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 13,
+  "fields": {
+    "action_time": "2026-04-07T01:35:13.972Z",
+    "user": 2,
+    "content_type": 6,
+    "object_id": "2",
+    "object_repr": "Твое сердце будет разбито — Анна Джейн",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"\\u041a\\u043e\\u043b\\u0438\\u0447\\u0435\\u0441\\u0442\\u0432\\u043e \\u0441\\u0442\\u0440\\u0430\\u043d\\u0438\\u0446\", \"\\u0412\\u0435\\u0441, \\u0433\", \"\\u0418\\u0437\\u0434\\u0430\\u0442\\u0435\\u043b\\u044c\\u0441\\u0442\\u0432\\u043e\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 14,
+  "fields": {
+    "action_time": "2026-04-07T01:36:02.793Z",
+    "user": 2,
+    "content_type": 6,
+    "object_id": "2",
+    "object_repr": "Твое сердце будет разбито — Анна Джейн",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"\\u041e\\u043f\\u0438\\u0441\\u0430\\u043d\\u0438\\u0435\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 15,
+  "fields": {
+    "action_time": "2026-04-07T01:36:25.270Z",
+    "user": 2,
+    "content_type": 6,
+    "object_id": "3",
+    "object_repr": "Тысячеликий герой — Джозеф Кэмпбелл",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"\\u041e\\u043f\\u0438\\u0441\\u0430\\u043d\\u0438\\u0435\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 16,
+  "fields": {
+    "action_time": "2026-04-08T14:05:22.945Z",
+    "user": 2,
+    "content_type": 16,
+    "object_id": "1",
+    "object_repr": "test (10%)",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 17,
+  "fields": {
+    "action_time": "2026-04-08T14:08:16.675Z",
+    "user": 2,
+    "content_type": 16,
+    "object_id": "1",
+    "object_repr": "TEST (10%)",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"\\u041f\\u0440\\u043e\\u043c\\u043e\\u043a\\u043e\\u0434\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 18,
+  "fields": {
+    "action_time": "2026-04-08T22:07:49.655Z",
+    "user": 2,
+    "content_type": 7,
+    "object_id": "3",
+    "object_repr": "Повесть",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 19,
+  "fields": {
+    "action_time": "2026-04-08T22:07:59.290Z",
+    "user": 2,
+    "content_type": 7,
+    "object_id": "4",
+    "object_repr": "Детектив",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 20,
+  "fields": {
+    "action_time": "2026-04-08T22:08:07.579Z",
+    "user": 2,
+    "content_type": 7,
+    "object_id": "5",
+    "object_repr": "Фантастика",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 21,
+  "fields": {
+    "action_time": "2026-04-08T22:08:24.396Z",
+    "user": 2,
+    "content_type": 7,
+    "object_id": "6",
+    "object_repr": "Биография",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 22,
+  "fields": {
+    "action_time": "2026-04-08T22:08:33.097Z",
+    "user": 2,
+    "content_type": 7,
+    "object_id": "7",
+    "object_repr": "Триллер",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 23,
+  "fields": {
+    "action_time": "2026-04-08T22:11:59.297Z",
+    "user": 2,
+    "content_type": 6,
+    "object_id": "4",
+    "object_repr": "Унесённые ветром — Маргарет Митчелл",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 24,
+  "fields": {
+    "action_time": "2026-04-08T22:14:57.734Z",
+    "user": 2,
+    "content_type": 6,
+    "object_id": "5",
+    "object_repr": "Война и Мир — Толстой Лев Николаевич",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 25,
+  "fields": {
+    "action_time": "2026-04-08T22:16:43.940Z",
+    "user": 2,
+    "content_type": 6,
+    "object_id": "6",
+    "object_repr": "Анна Каренина — Толстой Лев Николаевич",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 26,
+  "fields": {
+    "action_time": "2026-04-08T22:33:50.045Z",
+    "user": 2,
+    "content_type": 18,
+    "object_id": "1",
+    "object_repr": "Толстой Лев Николаевич",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 27,
+  "fields": {
+    "action_time": "2026-04-08T22:34:26.964Z",
+    "user": 2,
+    "content_type": 6,
+    "object_id": "7",
+    "object_repr": "Анна Каренина — Толстой Лев Николаевич",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 28,
+  "fields": {
+    "action_time": "2026-04-08T22:35:58.841Z",
+    "user": 2,
+    "content_type": 6,
+    "object_id": "8",
+    "object_repr": "Война и Мир — Толстой Лев Николаевич",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 29,
+  "fields": {
+    "action_time": "2026-04-08T22:37:33.471Z",
+    "user": 2,
+    "content_type": 6,
+    "object_id": "9",
+    "object_repr": "Воскресение — Толстой Лев Николаевич",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 30,
+  "fields": {
+    "action_time": "2026-04-08T22:39:27.979Z",
+    "user": 2,
+    "content_type": 18,
+    "object_id": "2",
+    "object_repr": "Джозеф Кэмпбелл",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 31,
+  "fields": {
+    "action_time": "2026-04-08T22:40:12.984Z",
+    "user": 2,
+    "content_type": 6,
+    "object_id": "10",
+    "object_repr": "Тысячеликий герой — Джозеф Кэмпбелл",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 32,
+  "fields": {
+    "action_time": "2026-04-08T22:42:32.888Z",
+    "user": 2,
+    "content_type": 6,
+    "object_id": "11",
+    "object_repr": "Богини: тайны женской божественной сущности — Джозеф Кэмпбелл",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 33,
+  "fields": {
+    "action_time": "2026-04-08T22:45:32.193Z",
+    "user": 2,
+    "content_type": 18,
+    "object_id": "3",
+    "object_repr": "Виноградова Елена Николаевна",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 34,
+  "fields": {
+    "action_time": "2026-04-08T22:46:05.886Z",
+    "user": 2,
+    "content_type": 6,
+    "object_id": "12",
+    "object_repr": "Сравнительная мифология восточных славян. Демонологические очерки — Виноградова Елена Николаевна",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 35,
+  "fields": {
+    "action_time": "2026-04-08T23:21:02.570Z",
+    "user": 2,
+    "content_type": 16,
+    "object_id": "1",
+    "object_repr": "TEST (10%)",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"\\u0410\\u043a\\u0442\\u0438\\u0432\\u0435\\u043d\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 36,
+  "fields": {
+    "action_time": "2026-04-15T23:01:32.057Z",
+    "user": 2,
+    "content_type": 16,
+    "object_id": "1",
+    "object_repr": "TEST (10%)",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"\\u0410\\u043a\\u0442\\u0438\\u0432\\u0435\\u043d\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 37,
+  "fields": {
+    "action_time": "2026-04-28T18:55:23.671Z",
+    "user": 2,
+    "content_type": 10,
+    "object_id": "3",
+    "object_repr": "Оператор",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 38,
+  "fields": {
+    "action_time": "2026-04-28T18:55:29.845Z",
+    "user": 2,
+    "content_type": 10,
+    "object_id": "4",
+    "object_repr": "Руководитель",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 39,
+  "fields": {
+    "action_time": "2026-04-28T18:58:24.568Z",
+    "user": 2,
+    "content_type": 11,
+    "object_id": "13",
+    "object_repr": "",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 40,
+  "fields": {
+    "action_time": "2026-04-28T18:59:25.762Z",
+    "user": 2,
+    "content_type": 11,
+    "object_id": "13",
+    "object_repr": "",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"password\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 41,
+  "fields": {
+    "action_time": "2026-04-28T18:59:54.302Z",
+    "user": 2,
+    "content_type": 11,
+    "object_id": "13",
+    "object_repr": "Operator@mail.ru",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Email\", \"Staff status\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 42,
+  "fields": {
+    "action_time": "2026-04-28T19:00:41.725Z",
+    "user": 2,
+    "content_type": 10,
+    "object_id": "3",
+    "object_repr": "Оператор",
+    "action_flag": 2,
+    "change_message": "[]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 43,
+  "fields": {
+    "action_time": "2026-04-28T19:01:03.527Z",
+    "user": 2,
+    "content_type": 11,
+    "object_id": "13",
+    "object_repr": "Operator@mail.ru",
+    "action_flag": 2,
+    "change_message": "[]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 44,
+  "fields": {
+    "action_time": "2026-04-28T19:09:18.027Z",
+    "user": 2,
+    "content_type": 11,
+    "object_id": "13",
+    "object_repr": "Operator Operator",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Full name\", \"\\u0420\\u043e\\u043b\\u044c\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 45,
+  "fields": {
+    "action_time": "2026-04-28T19:11:05.375Z",
+    "user": 2,
+    "content_type": 11,
+    "object_id": "13",
+    "object_repr": "Operator Operator",
+    "action_flag": 3,
+    "change_message": ""
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 46,
+  "fields": {
+    "action_time": "2026-04-28T19:11:51.420Z",
+    "user": 2,
+    "content_type": 11,
+    "object_id": "14",
+    "object_repr": "Operator Operator",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 47,
+  "fields": {
+    "action_time": "2026-04-28T19:20:32.069Z",
+    "user": 2,
+    "content_type": 11,
+    "object_id": "15",
+    "object_repr": "Rukovod",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 48,
+  "fields": {
+    "action_time": "2026-04-28T19:26:41.245Z",
+    "user": 2,
+    "content_type": 11,
+    "object_id": "2",
+    "object_repr": "Admin Admin Admin",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"\\u0420\\u043e\\u043b\\u044c\"]}}]"
+  }
+},
+{
+  "model": "sessions.session",
+  "pk": "k1wv1ownjjvmln9oeidx5ihn87vpk3gf",
+  "fields": {
+    "session_data": ".eJxVjDsOwjAQRO_iGln-Bi8lPWewdv3BAWRLcVIh7o4jpQBNN-_NvJnHbS1-62nxc2QXptjptyMMz1R3EB9Y742HVtdlJr4r_KCd31pMr-vh_h0U7GWsIQwXVAIZp4CaRs4mG0UGibLAJC2CVAIsCISgnCXjog6QtXNTQvb5AgKuOF8:1wHpfI:iepbM2F0qlrFnDUb4DXkjS-RtUjEKO7ZrSVDsWcDUQQ",
+    "expire_date": "2026-05-12T21:08:20.682Z"
+  }
+},
+{
+  "model": "book.category",
+  "pk": 1,
+  "fields": {
+    "name": "Роман"
+  }
+},
+{
+  "model": "book.category",
+  "pk": 2,
+  "fields": {
+    "name": "Сравнительная мифология"
+  }
+},
+{
+  "model": "book.category",
+  "pk": 3,
+  "fields": {
+    "name": "Повесть"
+  }
+},
+{
+  "model": "book.category",
+  "pk": 4,
+  "fields": {
+    "name": "Детектив"
+  }
+},
+{
+  "model": "book.category",
+  "pk": 5,
+  "fields": {
+    "name": "Фантастика"
+  }
+},
+{
+  "model": "book.category",
+  "pk": 6,
+  "fields": {
+    "name": "Биография"
+  }
+},
+{
+  "model": "book.category",
+  "pk": 7,
+  "fields": {
+    "name": "Триллер"
+  }
+},
+{
+  "model": "book.author",
+  "pk": 1,
+  "fields": {
+    "full_name": "Толстой Лев Николаевич"
+  }
+},
+{
+  "model": "book.author",
+  "pk": 2,
+  "fields": {
+    "full_name": "Джозеф Кэмпбелл"
+  }
+},
+{
+  "model": "book.author",
+  "pk": 3,
+  "fields": {
+    "full_name": "Виноградова Елена Николаевна"
+  }
+},
+{
+  "model": "book.book",
+  "pk": 7,
+  "fields": {
+    "title": "Анна Каренина",
+    "author": 1,
+    "description": "«Анна Каренина» — один из самых известных романов Льва Николаевича Толстого, написанный в 1873–1877 годах. Это глубокое философское и психологическое произведение, которое сам автор называл «романом из современной жизни»",
+    "price": "1000.00",
+    "stock": 1,
+    "image": "books/Анна_Каренина.webp",
+    "cover_type": "soft",
+    "pages": 550,
+    "weight": 500,
+    "publisher": "Издательство Пушкина",
+    "category": 1
+  }
+},
+{
+  "model": "book.book",
+  "pk": 8,
+  "fields": {
+    "title": "Война и Мир",
+    "author": 1,
+    "description": "Война и мир» Льва Толстого — масштабный роман-эпопея (1863–1869), описывающий русское общество в эпоху Наполеоновских войн (1805–1812) и послевоенное время. Произведение охватывает судьбы сотен персонажей, фокусируясь на духовных поисках Пьера Безухова, Андрея Болконского и Наташи Ростовой, переплетая личные драмы с историческими событиями",
+    "price": "1000.00",
+    "stock": 46,
+    "image": "books/Война_и_Мир.webp",
+    "cover_type": "soft",
+    "pages": 500,
+    "weight": 500,
+    "publisher": "Издательство Пушкина",
+    "category": 1
+  }
+},
+{
+  "model": "book.book",
+  "pk": 9,
+  "fields": {
+    "title": "Воскресение",
+    "author": 1,
+    "description": "Воскресение» (1889–1899) — последний великий роман Льва Толстого, социальная драма и история нравственного перерождения. Сюжет основан на реальной истории: князь Дмитрий Нехлюдов на суде узнает в обвиняемой проститутке Катюше Масловой девушку, которую соблазнил и бросил много лет назад. Охваченный муками совести, он пытается искупить вину, следуя за ней в Сибирь.",
+    "price": "1000.00",
+    "stock": 48,
+    "image": "books/Воскресение.jpg",
+    "cover_type": "soft",
+    "pages": 300,
+    "weight": 300,
+    "publisher": "Издательство Пушкина",
+    "category": 1
+  }
+},
+{
+  "model": "book.book",
+  "pk": 10,
+  "fields": {
+    "title": "Тысячеликий герой",
+    "author": 2,
+    "description": "Тысячеликий герой» (1949) Джозефа Кэмпбелла — фундаментальный труд по сравнительной мифологии, обосновывающий концепцию мономифа. Кэмпбелл утверждает, что все великие мифы и истории мира строятся по единому сценарию, состоящему из трех стадий: «Разделение» (призыв), «Посвящение» (испытания) и «Возвращение». Книга анализирует путь героя как психологический процесс трансформации и самопознания.",
+    "price": "1500.00",
+    "stock": 37,
+    "image": "books/Тысячеликий_герой.jpeg",
+    "cover_type": "hard",
+    "pages": 1000,
+    "weight": 500,
+    "publisher": "Древняя Греция",
+    "category": 2
+  }
+},
+{
+  "model": "book.book",
+  "pk": 11,
+  "fields": {
+    "title": "Богини: тайны женской божественной сущности",
+    "author": 2,
+    "description": "Джозеф Кэмпбелл раскрыл мифологию для массового читателя. Его книги-бестселлеры, \"Сила мифа\" и \"Тысячеликий герой\", читаются одновременно и как блокбастеры, и как классические академические труды. Эта книга посвящена исследованию женских архетипов, воплощенных в древних божествах. В ней автор прослеживает эволюцию женского божественного от единой Великой Богини до множества богинь, от неолита до Возрождения. Он показывает, как женское божественное символизирует архетипические энергии преобразования, посвящения и вдохновения.",
+    "price": "700.00",
+    "stock": 48,
+    "image": "books/Богини.jpg",
+    "cover_type": "soft",
+    "pages": 500,
+    "weight": 500,
+    "publisher": "Древняя Греция",
+    "category": 2
+  }
+},
+{
+  "model": "book.book",
+  "pk": 12,
+  "fields": {
+    "title": "Сравнительная мифология восточных славян. Демонологические очерки",
+    "author": 3,
+    "description": "В новой книге Л. Н. Виноградовой, посвященной народной демонологии, применяется метод широкого сравнительного анализа этнических мифологических традиций. В центре внимания находятся пять персонажей — души некрещеных детей, духи-обогатители, русалки, волколак и лесные духи, —поверья о которых зафиксированы в разных регионах России, Белоруссии и Украины. Сопоставление многочисленных региональных версий позволяет выделить как архаические, так и более поздние элементы представлений о каждом из этих демонологических образов и выявить глубинные связи между славянскими и неславянскими мифами. Так, в образе волколака проявляются черты древних представлений балканских народов о человеке- оборотне, о покойнике, поднимающемся из могилы, и о существе, пожирающем луну.\r\nВ работе сочетаются фольклорно- этнологические и этнолингвистические методы, позволяющие показать, как в мифологическом сознании восточных славян отражались представления о проницаемости границ между «чистым» и «нечистым», живым и мертвым, человеческим и потусторонним. В приложении приведены несколько карт, демонстрирующих распространение ряда мифологических мотивов на территории проживания русских, белорусов и украинцев.\r\nКнига будет интересна фольклористам, этнолингвистам, культурологам и всем, кто интересуется славянской мифологией и народными представлениями о нечистой силе.",
+    "price": "1000.00",
+    "stock": 29,
+    "image": "books/Сравнительная_мифология_восточных_славян._Демонологические_очерки.jpg",
+    "cover_type": "soft",
+    "pages": 532,
+    "weight": 300,
+    "publisher": "Древняя Греция",
+    "category": 2
+  }
+},
+{
+  "model": "book.promocode",
+  "pk": 1,
+  "fields": {
+    "code": "TEST",
+    "percent": 10,
+    "is_active": false,
+    "created_at": "2026-04-08T14:05:22.931Z"
+  }
+},
+{
+  "model": "book.review",
+  "pk": 1,
+  "fields": {
+    "user": 12,
+    "book": 7,
+    "rating": 5,
+    "text": "Круто!",
+    "created_at": "2026-04-15T22:56:11.878Z",
+    "updated_at": "2026-04-15T22:56:11.878Z"
+  }
+},
+{
+  "model": "book.review",
+  "pk": 2,
+  "fields": {
+    "user": 2,
+    "book": 7,
+    "rating": 1,
+    "text": "Не круто!!!",
+    "created_at": "2026-04-15T23:02:39.442Z",
+    "updated_at": "2026-04-15T23:02:39.442Z"
+  }
+},
+{
+  "model": "order.order",
+  "pk": 3,
+  "fields": {
+    "user": 2,
+    "status": "new",
+    "total_amount": "900.00",
+    "delivery_method": "courier",
+    "pickup_type": null,
+    "pickup_location": null,
+    "street_house": "test",
+    "apartment": "5",
+    "courier_comment": "",
+    "payment_method": "sbp",
+    "full_name": "Admin Admin Admin",
+    "email": "admin@mail.ru",
+    "phone": "+7 912 352-64-70",
+    "total_quantity": 1,
+    "discount_amount": "100.00",
+    "promo_code": "TEST",
+    "created_at": "2026-04-08T23:20:26.094Z",
+    "is_paid": true,
+    "paid_at": "2026-04-08T23:20:26.093Z"
+  }
+},
+{
+  "model": "order.order",
+  "pk": 4,
+  "fields": {
+    "user": 2,
+    "status": "new",
+    "total_amount": "3500.00",
+    "delivery_method": "pickup",
+    "pickup_type": "point",
+    "pickup_location": "Пункт выдачи на улице Толе би, 55",
+    "street_house": null,
+    "apartment": null,
+    "courier_comment": null,
+    "payment_method": "card",
+    "full_name": "Admin Admin Admin",
+    "email": "admin@mail.ru",
+    "phone": "+7 912 352-64-70",
+    "total_quantity": 3,
+    "discount_amount": "0.00",
+    "promo_code": null,
+    "created_at": "2026-04-09T00:02:26.714Z",
+    "is_paid": true,
+    "paid_at": "2026-04-09T00:02:26.714Z"
+  }
+},
+{
+  "model": "order.order",
+  "pk": 5,
+  "fields": {
+    "user": 2,
+    "status": "new",
+    "total_amount": "6200.00",
+    "delivery_method": "pickup",
+    "pickup_type": "point",
+    "pickup_location": "Пункт выдачи на улице Толе би, 55",
+    "street_house": null,
+    "apartment": null,
+    "courier_comment": null,
+    "payment_method": "card",
+    "full_name": "Admin Admin Admin",
+    "email": "admin@mail.ru",
+    "phone": "+7 912 352-64-70",
+    "total_quantity": 6,
+    "discount_amount": "0.00",
+    "promo_code": null,
+    "created_at": "2026-04-09T00:03:02.471Z",
+    "is_paid": true,
+    "paid_at": "2026-04-09T00:03:02.471Z"
+  }
+},
+{
+  "model": "order.order",
+  "pk": 6,
+  "fields": {
+    "user": 2,
+    "status": "new",
+    "total_amount": "4500.00",
+    "delivery_method": "pickup",
+    "pickup_type": "point",
+    "pickup_location": "Пункт выдачи на улице Сейфуллина, 18",
+    "street_house": null,
+    "apartment": null,
+    "courier_comment": null,
+    "payment_method": "card",
+    "full_name": "Admin Admin Admin",
+    "email": "admin@mail.ru",
+    "phone": "+7 912 352-64-70",
+    "total_quantity": 5,
+    "discount_amount": "500.00",
+    "promo_code": "TEST",
+    "created_at": "2026-04-15T13:50:31.143Z",
+    "is_paid": true,
+    "paid_at": "2026-04-15T13:50:31.142Z"
+  }
+},
+{
+  "model": "order.order",
+  "pk": 7,
+  "fields": {
+    "user": 5,
+    "status": "new",
+    "total_amount": "900.00",
+    "delivery_method": "pickup",
+    "pickup_type": "point",
+    "pickup_location": "Пункт выдачи на улице Толе би, 55",
+    "street_house": null,
+    "apartment": null,
+    "courier_comment": null,
+    "payment_method": "receive",
+    "full_name": "Test Test Test",
+    "email": "test@mail.ru",
+    "phone": "+7 912 352-64-70",
+    "total_quantity": 1,
+    "discount_amount": "100.00",
+    "promo_code": "TEST",
+    "created_at": "2026-04-15T13:54:38.018Z",
+    "is_paid": false,
+    "paid_at": null
+  }
+},
+{
+  "model": "order.order",
+  "pk": 8,
+  "fields": {
+    "user": 10,
+    "status": "new",
+    "total_amount": "1000.00",
+    "delivery_method": "pickup",
+    "pickup_type": "point",
+    "pickup_location": "Пункт выдачи на улице Сейфуллина, 18",
+    "street_house": null,
+    "apartment": null,
+    "courier_comment": null,
+    "payment_method": "receive",
+    "full_name": "Test Test Test",
+    "email": "test1@mail.ru",
+    "phone": "+7 912 352-64-70",
+    "total_quantity": 1,
+    "discount_amount": "0.00",
+    "promo_code": null,
+    "created_at": "2026-04-15T13:56:56.768Z",
+    "is_paid": false,
+    "paid_at": null
+  }
+},
+{
+  "model": "order.order",
+  "pk": 9,
+  "fields": {
+    "user": 10,
+    "status": "new",
+    "total_amount": "700.00",
+    "delivery_method": "pickup",
+    "pickup_type": "point",
+    "pickup_location": "Пункт выдачи на улице Сейфуллина, 18",
+    "street_house": null,
+    "apartment": null,
+    "courier_comment": null,
+    "payment_method": "receive",
+    "full_name": "Test Test Test",
+    "email": "test1@mail.ru",
+    "phone": "+7 912 352-64-70",
+    "total_quantity": 1,
+    "discount_amount": "0.00",
+    "promo_code": null,
+    "created_at": "2026-04-15T14:02:02.639Z",
+    "is_paid": false,
+    "paid_at": null
+  }
+},
+{
+  "model": "order.order",
+  "pk": 10,
+  "fields": {
+    "user": 7,
+    "status": "new",
+    "total_amount": "1500.00",
+    "delivery_method": "pickup",
+    "pickup_type": "point",
+    "pickup_location": "Пункт выдачи на улице Сейфуллина, 18",
+    "street_house": null,
+    "apartment": null,
+    "courier_comment": null,
+    "payment_method": "card",
+    "full_name": "Admin",
+    "email": "admin1@mail.ru",
+    "phone": "+7 912 352-64-70",
+    "total_quantity": 1,
+    "discount_amount": "0.00",
+    "promo_code": null,
+    "created_at": "2026-04-15T14:16:44.426Z",
+    "is_paid": true,
+    "paid_at": "2026-04-15T14:16:44.426Z"
+  }
+},
+{
+  "model": "order.order",
+  "pk": 11,
+  "fields": {
+    "user": 2,
+    "status": "new",
+    "total_amount": "1000.00",
+    "delivery_method": "pickup",
+    "pickup_type": "point",
+    "pickup_location": "Пункт выдачи на улице Сейфуллина, 18",
+    "street_house": null,
+    "apartment": null,
+    "courier_comment": null,
+    "payment_method": "card",
+    "full_name": "Admin Admin Admin",
+    "email": "admin@mail.ru",
+    "phone": "+7 912 352-64-70",
+    "total_quantity": 1,
+    "discount_amount": "0.00",
+    "promo_code": null,
+    "created_at": "2026-04-15T16:01:19.170Z",
+    "is_paid": true,
+    "paid_at": "2026-04-15T16:01:19.169Z"
+  }
+},
+{
+  "model": "order.order",
+  "pk": 12,
+  "fields": {
+    "user": 12,
+    "status": "completed",
+    "total_amount": "900.00",
+    "delivery_method": "pickup",
+    "pickup_type": "point",
+    "pickup_location": "Пункт выдачи на улице Толе би, 55",
+    "street_house": null,
+    "apartment": null,
+    "courier_comment": null,
+    "payment_method": "card",
+    "full_name": "Юзерский Юзер Юзереевич",
+    "email": "user1@mail.ru",
+    "phone": "+7 912 352-64-70",
+    "total_quantity": 1,
+    "discount_amount": "100.00",
+    "promo_code": "TEST",
+    "created_at": "2026-04-15T23:04:14.094Z",
+    "is_paid": true,
+    "paid_at": "2026-04-15T23:04:14.093Z"
+  }
+},
+{
+  "model": "order.orderitem",
+  "pk": 4,
+  "fields": {
+    "order": 3,
+    "book": 9,
+    "quantity": 1,
+    "unit_price": "1000.00"
+  }
+},
+{
+  "model": "order.orderitem",
+  "pk": 5,
+  "fields": {
+    "order": 4,
+    "book": 8,
+    "quantity": 2,
+    "unit_price": "1000.00"
+  }
+},
+{
+  "model": "order.orderitem",
+  "pk": 6,
+  "fields": {
+    "order": 4,
+    "book": 10,
+    "quantity": 1,
+    "unit_price": "1500.00"
+  }
+},
+{
+  "model": "order.orderitem",
+  "pk": 7,
+  "fields": {
+    "order": 5,
+    "book": 7,
+    "quantity": 1,
+    "unit_price": "1000.00"
+  }
+},
+{
+  "model": "order.orderitem",
+  "pk": 8,
+  "fields": {
+    "order": 5,
+    "book": 11,
+    "quantity": 1,
+    "unit_price": "700.00"
+  }
+},
+{
+  "model": "order.orderitem",
+  "pk": 9,
+  "fields": {
+    "order": 5,
+    "book": 8,
+    "quantity": 1,
+    "unit_price": "1000.00"
+  }
+},
+{
+  "model": "order.orderitem",
+  "pk": 10,
+  "fields": {
+    "order": 5,
+    "book": 9,
+    "quantity": 1,
+    "unit_price": "1000.00"
+  }
+},
+{
+  "model": "order.orderitem",
+  "pk": 11,
+  "fields": {
+    "order": 5,
+    "book": 12,
+    "quantity": 1,
+    "unit_price": "1000.00"
+  }
+},
+{
+  "model": "order.orderitem",
+  "pk": 12,
+  "fields": {
+    "order": 5,
+    "book": 10,
+    "quantity": 1,
+    "unit_price": "1500.00"
+  }
+},
+{
+  "model": "order.orderitem",
+  "pk": 13,
+  "fields": {
+    "order": 6,
+    "book": 7,
+    "quantity": 5,
+    "unit_price": "1000.00"
+  }
+},
+{
+  "model": "order.orderitem",
+  "pk": 14,
+  "fields": {
+    "order": 7,
+    "book": 7,
+    "quantity": 1,
+    "unit_price": "1000.00"
+  }
+},
+{
+  "model": "order.orderitem",
+  "pk": 15,
+  "fields": {
+    "order": 8,
+    "book": 7,
+    "quantity": 1,
+    "unit_price": "1000.00"
+  }
+},
+{
+  "model": "order.orderitem",
+  "pk": 16,
+  "fields": {
+    "order": 9,
+    "book": 11,
+    "quantity": 1,
+    "unit_price": "700.00"
+  }
+},
+{
+  "model": "order.orderitem",
+  "pk": 17,
+  "fields": {
+    "order": 10,
+    "book": 10,
+    "quantity": 1,
+    "unit_price": "1500.00"
+  }
+},
+{
+  "model": "order.orderitem",
+  "pk": 18,
+  "fields": {
+    "order": 11,
+    "book": 7,
+    "quantity": 1,
+    "unit_price": "1000.00"
+  }
+},
+{
+  "model": "order.orderitem",
+  "pk": 19,
+  "fields": {
+    "order": 12,
+    "book": 8,
+    "quantity": 1,
+    "unit_price": "1000.00"
+  }
+},
+{
+  "model": "order.cart",
+  "pk": 1,
+  "fields": {
+    "user": 2,
+    "created_at": "2026-04-08T12:56:05.214Z"
+  }
+},
+{
+  "model": "order.cart",
+  "pk": 2,
+  "fields": {
+    "user": 5,
+    "created_at": "2026-04-08T13:10:57.017Z"
+  }
+},
+{
+  "model": "order.cart",
+  "pk": 3,
+  "fields": {
+    "user": 10,
+    "created_at": "2026-04-15T13:56:37.422Z"
+  }
+},
+{
+  "model": "order.cart",
+  "pk": 4,
+  "fields": {
+    "user": 7,
+    "created_at": "2026-04-15T14:16:21.518Z"
+  }
+},
+{
+  "model": "order.cart",
+  "pk": 5,
+  "fields": {
+    "user": 12,
+    "created_at": "2026-04-15T22:05:21.013Z"
+  }
+},
+{
+  "model": "order.cartitem",
+  "pk": 38,
+  "fields": {
+    "cart": 4,
+    "book": 7,
+    "quantity": 1,
+    "created_at": "2026-04-15T15:43:06.746Z"
+  }
+},
+{
+  "model": "order.cartitem",
+  "pk": 39,
+  "fields": {
+    "cart": 4,
+    "book": 11,
+    "quantity": 1,
+    "created_at": "2026-04-15T15:58:49.568Z"
+  }
+},
+{
+  "model": "order.cartitem",
+  "pk": 45,
+  "fields": {
+    "cart": 5,
+    "book": 7,
+    "quantity": 1,
+    "created_at": "2026-04-22T15:55:21.960Z"
+  }
+},
+{
+  "model": "order.cartitem",
+  "pk": 46,
+  "fields": {
+    "cart": 5,
+    "book": 11,
+    "quantity": 1,
+    "created_at": "2026-04-22T15:55:22.701Z"
+  }
+},
+{
+  "model": "order.cartitem",
+  "pk": 47,
+  "fields": {
+    "cart": 2,
+    "book": 7,
+    "quantity": 1,
+    "created_at": "2026-04-22T15:56:27.405Z"
+  }
+},
+{
+  "model": "users.role",
+  "pk": 1,
+  "fields": {
+    "name": "Клиент",
+    "description": "Пользователь системы"
+  }
+},
+{
+  "model": "users.role",
+  "pk": 2,
+  "fields": {
+    "name": "Администратор",
+    "description": "Крутой чувак, почти Бог"
+  }
+},
+{
+  "model": "users.role",
+  "pk": 3,
+  "fields": {
+    "name": "Оператор",
+    "description": ""
+  }
+},
+{
+  "model": "users.role",
+  "pk": 4,
+  "fields": {
+    "name": "Руководитель",
+    "description": ""
+  }
+},
+{
+  "model": "users.user",
+  "pk": 2,
+  "fields": {
+    "password": "pbkdf2_sha256$1200000$vPL1mOUAnQmp3nUFsLTB3u$PRc8HkVxmntXL7URWQT7IAxVIc3kJAxEXAs8n9tHTgE=",
+    "last_login": "2026-04-28T21:08:20.677Z",
+    "is_superuser": true,
+    "username": "admin",
+    "first_name": "",
+    "last_name": "",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2026-04-06T15:11:50Z",
+    "full_name": "Admin Admin Admin",
+    "patronymic": null,
+    "email": "admin@mail.ru",
+    "role": 2,
+    "created_at": "2026-04-06T15:11:51.479Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "users.user",
+  "pk": 5,
+  "fields": {
+    "password": "pbkdf2_sha256$1200000$7WDaOjX2glpcBXTxqkTHzn$gHls/Z61fNdJ1jtWNbf+oqfaROhE0ni0qwOpSeL9lmc=",
+    "last_login": "2026-04-22T15:56:07.388Z",
+    "is_superuser": false,
+    "username": "test",
+    "first_name": "Test",
+    "last_name": "Test",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-04-06T21:46:11Z",
+    "full_name": "Test Test Test",
+    "patronymic": "Test",
+    "email": "test@mail.ru",
+    "role": 1,
+    "created_at": "2026-04-06T21:46:12.234Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "users.user",
+  "pk": 7,
+  "fields": {
+    "password": "pbkdf2_sha256$1200000$D7w67LcQ2ZGGV4zkgbV1j2$pMrrGMwglzV+nIdczU1H7cfIEMMiPqz8eJDnFWNL7FU=",
+    "last_login": "2026-04-15T14:16:18.070Z",
+    "is_superuser": true,
+    "username": "admin1",
+    "first_name": "",
+    "last_name": "",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2026-04-06T22:37:17.512Z",
+    "full_name": "Admin",
+    "patronymic": null,
+    "email": "admin1@mail.ru",
+    "role": null,
+    "created_at": "2026-04-06T22:37:18.732Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "users.user",
+  "pk": 8,
+  "fields": {
+    "password": "pbkdf2_sha256$1200000$24zLrQ0DYJRDVn21OPZdlh$72rLc1VdUeMGXcr3O0Ulg/wiLdj5SjDUlKRmG+vndRE=",
+    "last_login": "2026-04-06T23:51:25.108Z",
+    "is_superuser": false,
+    "username": "test123",
+    "first_name": "Test",
+    "last_name": "Test",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-04-06T23:49:36.151Z",
+    "full_name": "Test Test Test",
+    "patronymic": "Test",
+    "email": "test123@mail.ru",
+    "role": 1,
+    "created_at": "2026-04-06T23:49:38.395Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "users.user",
+  "pk": 9,
+  "fields": {
+    "password": "pbkdf2_sha256$1200000$KtRRWJGUOEFffCF92IYKSn$XBa226sexBdQ9mkI8LVTMOi6W1f+ECIVNeXH4Q/xHLA=",
+    "last_login": null,
+    "is_superuser": true,
+    "username": "admin2",
+    "first_name": "",
+    "last_name": "",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2026-04-07T00:23:06.407Z",
+    "full_name": "Admin",
+    "patronymic": null,
+    "email": "admin228@mail.ru",
+    "role": null,
+    "created_at": "2026-04-07T00:23:07.526Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "users.user",
+  "pk": 10,
+  "fields": {
+    "password": "pbkdf2_sha256$1200000$s5uwJqlfZNy6byisqiqbbo$YFYalwCmh/jf9tkhXIJ1Jqm5WAeEacl3gjbdXd4blNE=",
+    "last_login": "2026-04-15T13:56:25.578Z",
+    "is_superuser": false,
+    "username": "test12345",
+    "first_name": "Test",
+    "last_name": "Test",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-04-15T13:56:24.183Z",
+    "full_name": "Test Test Test",
+    "patronymic": "Test",
+    "email": "test1@mail.ru",
+    "role": 1,
+    "created_at": "2026-04-15T13:56:25.519Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "users.user",
+  "pk": 11,
+  "fields": {
+    "password": "pbkdf2_sha256$1200000$P6drgmJ2L6exKh2B4Z2Zpf$e6GIAUEP3RKGq0LaWWflmN75Gq3CZae9h/zFekXdWRo=",
+    "last_login": "2026-04-15T16:04:20.350Z",
+    "is_superuser": false,
+    "username": "user",
+    "first_name": "Македонский",
+    "last_name": "Александр",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-04-15T16:04:18.942Z",
+    "full_name": "Александр Македонский Александрович",
+    "patronymic": "Александрович",
+    "email": "user@mail.ru",
+    "role": 1,
+    "created_at": "2026-04-15T16:04:20.264Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "users.user",
+  "pk": 12,
+  "fields": {
+    "password": "pbkdf2_sha256$1200000$yHHlieoatWSbroiIOTQURB$kvtOvecqsRSJf4CXOms3FMT1HTEetmWW2h5p1u6JJ+c=",
+    "last_login": "2026-04-28T20:00:08.223Z",
+    "is_superuser": false,
+    "username": "user1",
+    "first_name": "Юзер",
+    "last_name": "Юзерский",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-04-15T16:30:17.817Z",
+    "full_name": "Юзерский Юзер Юзереевич",
+    "patronymic": "Юзереевич",
+    "email": "user1@mail.ru",
+    "role": 1,
+    "created_at": "2026-04-15T16:30:19.159Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "users.user",
+  "pk": 14,
+  "fields": {
+    "password": "pbkdf2_sha256$1200000$CwQT3uMXLHdWTvSo2rsFAp$J3kufApXog3C+o0hQe5szMxSAHET7AMLFTBcmg7z+kA=",
+    "last_login": "2026-04-28T19:12:03.772Z",
+    "is_superuser": false,
+    "username": "Operator",
+    "first_name": "",
+    "last_name": "",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-04-28T19:11:50.138Z",
+    "full_name": "Operator Operator",
+    "patronymic": null,
+    "email": "Operator@mail.ru",
+    "role": 3,
+    "created_at": "2026-04-28T19:11:51.417Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "users.user",
+  "pk": 15,
+  "fields": {
+    "password": "pbkdf2_sha256$1200000$u1GMaHDaxXCbPnILvLeept$LeyncEK7hSujdBAoLGl9AluSyuNaU+qfGWXhfbpgq68=",
+    "last_login": "2026-04-28T19:20:51.978Z",
+    "is_superuser": false,
+    "username": "rukovod",
+    "first_name": "",
+    "last_name": "",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-04-28T19:20:30.485Z",
+    "full_name": "Rukovod",
+    "patronymic": null,
+    "email": "rukovod@mail.ru",
+    "role": 4,
+    "created_at": "2026-04-28T19:20:32.058Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "logs.recommendationlog",
+  "pk": 1,
+  "fields": {
+    "user": 2,
+    "source": "ml_recommender",
+    "result_json": "[]",
+    "created_at": "2026-04-15T13:48:11.270Z"
+  }
+},
+{
+  "model": "logs.recommendationlog",
+  "pk": 2,
+  "fields": {
+    "user": 2,
+    "source": "ml_recommender",
+    "result_json": "[]",
+    "created_at": "2026-04-15T13:49:56.101Z"
+  }
+},
+{
+  "model": "logs.recommendationlog",
+  "pk": 3,
+  "fields": {
+    "user": 2,
+    "source": "ml_recommender",
+    "result_json": "[]",
+    "created_at": "2026-04-15T13:50:10.474Z"
+  }
+},
+{
+  "model": "logs.recommendationlog",
+  "pk": 4,
+  "fields": {
+    "user": 2,
+    "source": "ml_recommender",
+    "result_json": "[]",
+    "created_at": "2026-04-15T13:50:33.710Z"
+  }
+},
+{
+  "model": "logs.recommendationlog",
+  "pk": 5,
+  "fields": {
+    "user": 2,
+    "source": "ml_recommender",
+    "result_json": "[]",
+    "created_at": "2026-04-15T13:51:17.292Z"
+  }
+},
+{
+  "model": "logs.recommendationlog",
+  "pk": 6,
+  "fields": {
+    "user": 2,
+    "source": "ml_recommender",
+    "result_json": "[]",
+    "created_at": "2026-04-15T13:51:18.336Z"
+  }
+},
+{
+  "model": "logs.recommendationlog",
+  "pk": 7,
+  "fields": {
+    "user": 2,
+    "source": "ml_recommender",
+    "result_json": "[]",
+    "created_at": "2026-04-15T13:51:42.979Z"
+  }
+},
+{
+  "model": "logs.recommendationlog",
+  "pk": 8,
+  "fields": {
+    "user": 2,
+    "source": "ml_recommender",
+    "result_json": "[]",
+    "created_at": "2026-04-15T13:53:42.226Z"
+  }
+},
+{
+  "model": "logs.recommendationlog",
+  "pk": 9,
+  "fields": {
+    "user": 2,
+    "source": "ml_recommender",
+    "result_json": "[]",
+    "created_at": "2026-04-15T13:53:43.122Z"
+  }
+},
+{
+  "model": "logs.recommendationlog",
+  "pk": 10,
+  "fields": {
+    "user": 2,
+    "source": "ml_recommender",
+    "result_json": "[]",
+    "created_at": "2026-04-15T13:53:43.904Z"
+  }
+},
+{
+  "model": "logs.recommendationlog",
+  "pk": 11,
+  "fields": {
+    "user": 2,
+    "source": "ml_recommender",
+    "result_json": "[]",
+    "created_at": "2026-04-15T13:53:46.942Z"
+  }
+},
+{
+  "model": "logs.recommendationlog",
+  "pk": 12,
+  "fields": {
+    "user": 5,
+    "source": "ml_recommender",
+    "result_json": "[]",
+    "created_at": "2026-04-15T13:54:13.445Z"
+  }
+},
+{
+  "model": "logs.recommendationlog",
+  "pk": 13,
+  "fields": {
+    "user": 5,
+    "source": "ml_recommender",
+    "result_json": "[{\"id\": 8, \"title\": \"Война и Мир\", \"author\": \"Толстой Лев Николаевич\", \"category\": \"Роман\"}, {\"id\": 9, \"title\": \"Воскресение\", \"author\": \"Толстой Лев Николаевич\", \"category\": \"Роман\"}, {\"id\": 12, \"title\": \"Сравнительная мифология восточных славян. Демонологические очерки\", \"author\": \"Виноградова Елена Николаевна\", \"category\": \"Сравнительная мифология\"}, {\"id\": 10, \"title\": \"Тысячеликий герой\", \"author\": \"Джозеф Кэмпбелл\", \"category\": \"Сравнительная мифология\"}, {\"id\": 11, \"title\": \"Богини: тайны женской божественной сущности\", \"author\": \"Джозеф Кэмпбелл\", \"category\": \"Сравнительная мифология\"}]",
+    "created_at": "2026-04-15T13:54:39.942Z"
+  }
+},
+{
+  "model": "logs.recommendationlog",
+  "pk": 14,
+  "fields": {
+    "user": 5,
+    "source": "ml_recommender",
+    "result_json": "[{\"id\": 8, \"title\": \"Война и Мир\", \"author\": \"Толстой Лев Николаевич\", \"category\": \"Роман\"}, {\"id\": 9, \"title\": \"Воскресение\", \"author\": \"Толстой Лев Николаевич\", \"category\": \"Роман\"}, {\"id\": 12, \"title\": \"Сравнительная мифология восточных славян. Демонологические очерки\", \"author\": \"Виноградова Елена Николаевна\", \"category\": \"Сравнительная мифология\"}, {\"id\": 10, \"title\": \"Тысячеликий герой\", \"author\": \"Джозеф Кэмпбелл\", \"category\": \"Сравнительная мифология\"}, {\"id\": 11, \"title\": \"Богини: тайны женской божественной сущности\", \"author\": \"Джозеф Кэмпбелл\", \"category\": \"Сравнительная мифология\"}]",
+    "created_at": "2026-04-15T13:55:00.266Z"
+  }
+},
+{
+  "model": "logs.recommendationlog",
+  "pk": 15,
+  "fields": {
+    "user": 5,
+    "source": "ml_recommender",
+    "result_json": "[{\"id\": 8, \"title\": \"Война и Мир\", \"author\": \"Толстой Лев Николаевич\", \"category\": \"Роман\"}, {\"id\": 9, \"title\": \"Воскресение\", \"author\": \"Толстой Лев Николаевич\", \"category\": \"Роман\"}, {\"id\": 12, \"title\": \"Сравнительная мифология восточных славян. Демонологические очерки\", \"author\": \"Виноградова Елена Николаевна\", \"category\": \"Сравнительная мифология\"}, {\"id\": 10, \"title\": \"Тысячеликий герой\", \"author\": \"Джозеф Кэмпбелл\", \"category\": \"Сравнительная мифология\"}, {\"id\": 11, \"title\": \"Богини: тайны женской божественной сущности\", \"author\": \"Джозеф Кэмпбелл\", \"category\": \"Сравнительная мифология\"}]",
+    "created_at": "2026-04-15T13:55:10.746Z"
+  }
+},
+{
+  "model": "logs.recommendationlog",
+  "pk": 16,
+  "fields": {
+    "user": 5,
+    "source": "ml_recommender",
+    "result_json": "[{\"id\": 8, \"title\": \"Война и Мир\", \"author\": \"Толстой Лев Николаевич\", \"category\": \"Роман\"}, {\"id\": 9, \"title\": \"Воскресение\", \"author\": \"Толстой Лев Николаевич\", \"category\": \"Роман\"}, {\"id\": 12, \"title\": \"Сравнительная мифология восточных славян. Демонологические очерки\", \"author\": \"Виноградова Елена Николаевна\", \"category\": \"Сравнительная мифология\"}, {\"id\": 10, \"title\": \"Тысячеликий герой\", \"author\": \"Джозеф Кэмпбелл\", \"category\": \"Сравнительная мифология\"}, {\"id\": 11, \"title\": \"Богини: тайны женской божественной сущности\", \"author\": \"Джозеф Кэмпбелл\", \"category\": \"Сравнительная мифология\"}]",
+    "created_at": "2026-04-15T13:55:16.402Z"
+  }
+},
+{
+  "model": "logs.recommendationlog",
+  "pk": 17,
+  "fields": {
+    "user": 10,
+    "source": "ml_recommender",
+    "result_json": "[]",
+    "created_at": "2026-04-15T13:56:31.012Z"
+  }
+},
+{
+  "model": "logs.recommendationlog",
+  "pk": 18,
+  "fields": {
+    "user": 10,
+    "source": "ml_recommender",
+    "result_json": "[{\"id\": 8, \"title\": \"Война и Мир\", \"author\": \"Толстой Лев Николаевич\", \"category\": \"Роман\"}, {\"id\": 9, \"title\": \"Воскресение\", \"author\": \"Толстой Лев Николаевич\", \"category\": \"Роман\"}, {\"id\": 12, \"title\": \"Сравнительная мифология восточных славян. Демонологические очерки\", \"author\": \"Виноградова Елена Николаевна\", \"category\": \"Сравнительная мифология\"}, {\"id\": 10, \"title\": \"Тысячеликий герой\", \"author\": \"Джозеф Кэмпбелл\", \"category\": \"Сравнительная мифология\"}, {\"id\": 11, \"title\": \"Богини: тайны женской божественной сущности\", \"author\": \"Джозеф Кэмпбелл\", \"category\": \"Сравнительная мифология\"}]",
+    "created_at": "2026-04-15T13:56:58.628Z"
+  }
+},
+{
+  "model": "logs.recommendationlog",
+  "pk": 19,
+  "fields": {
+    "user": 10,
+    "source": "ml_recommender",
+    "result_json": "[{\"id\": 8, \"title\": \"Война и Мир\", \"author\": \"Толстой Лев Николаевич\", \"category\": \"Роман\"}, {\"id\": 9, \"title\": \"Воскресение\", \"author\": \"Толстой Лев Николаевич\", \"category\": \"Роман\"}, {\"id\": 12, \"title\": \"Сравнительная мифология восточных славян. Демонологические очерки\", \"author\": \"Виноградова Елена Николаевна\", \"category\": \"Сравнительная мифология\"}, {\"id\": 10, \"title\": \"Тысячеликий герой\", \"author\": \"Джозеф Кэмпбелл\", \"category\": \"Сравнительная мифология\"}, {\"id\": 11, \"title\": \"Богини: тайны женской божественной сущности\", \"author\": \"Джозеф Кэмпбелл\", \"category\": \"Сравнительная мифология\"}]",
+    "created_at": "2026-04-15T13:58:29.548Z"
+  }
+},
+{
+  "model": "logs.recommendationlog",
+  "pk": 20,
+  "fields": {
+    "user": 10,
+    "source": "rule_based_recommender",
+    "result_json": "[{\"id\": 8, \"title\": \"Война и Мир\", \"author\": \"Толстой Лев Николаевич\", \"category\": \"Роман\"}, {\"id\": 9, \"title\": \"Воскресение\", \"author\": \"Толстой Лев Николаевич\", \"category\": \"Роман\"}]",
+    "created_at": "2026-04-15T14:01:35.194Z"
+  }
+},
+{
+  "model": "logs.recommendationlog",
+  "pk": 21,
+  "fields": {
+    "user": 10,
+    "source": "rule_based_recommender",
+    "result_json": "[{\"id\": 8, \"title\": \"Война и Мир\", \"author\": \"Толстой Лев Николаевич\", \"category\": \"Роман\"}, {\"id\": 9, \"title\": \"Воскресение\", \"author\": \"Толстой Лев Николаевич\", \"category\": \"Роман\"}, {\"id\": 10, \"title\": \"Тысячеликий герой\", \"author\": \"Джозеф Кэмпбелл\", \"category\": \"Сравнительная мифология\"}, {\"id\": 12, \"title\": \"Сравнительная мифология восточных славян. Демонологические очерки\", \"author\": \"Виноградова Елена Николаевна\", \"category\": \"Сравнительная мифология\"}]",
+    "created_at": "2026-04-15T14:02:04.600Z"
+  }
+},
+{
+  "model": "logs.recommendationlog",
+  "pk": 22,
+  "fields": {
+    "user": 10,
+    "source": "rule_based_recommender",
+    "result_json": "[{\"id\": 8, \"title\": \"Война и Мир\", \"author\": \"Толстой Лев Николаевич\", \"category\": \"Роман\"}, {\"id\": 9, \"title\": \"Воскресение\", \"author\": \"Толстой Лев Николаевич\", \"category\": \"Роман\"}, {\"id\": 10, \"title\": \"Тысячеликий герой\", \"author\": \"Джозеф Кэмпбелл\", \"category\": \"Сравнительная мифология\"}, {\"id\": 12, \"title\": \"Сравнительная мифология восточных славян. Демонологические очерки\", \"author\": \"Виноградова Елена Николаевна\", \"category\": \"Сравнительная мифология\"}]",
+    "created_at": "2026-04-15T14:02:10.950Z"
+  }
+},
+{
+  "model": "logs.recommendationlog",
+  "pk": 23,
+  "fields": {
+    "user": 10,
+    "source": "hybrid_ml_recommender",
+    "result_json": "[{\"id\": 10, \"title\": \"Тысячеликий герой\", \"author\": \"Джозеф Кэмпбелл\", \"category\": \"Сравнительная мифология\"}, {\"id\": 9, \"title\": \"Воскресение\", \"author\": \"Толстой Лев Николаевич\", \"category\": \"Роман\"}, {\"id\": 8, \"title\": \"Война и Мир\", \"author\": \"Толстой Лев Николаевич\", \"category\": \"Роман\"}, {\"id\": 12, \"title\": \"Сравнительная мифология восточных славян. Демонологические очерки\", \"author\": \"Виноградова Елена Николаевна\", \"category\": \"Сравнительная мифология\"}]",
+    "created_at": "2026-04-15T14:16:03.050Z"
+  }
+},
+{
+  "model": "logs.recommendationlog",
+  "pk": 24,
+  "fields": {
+    "user": 7,
+    "source": "hybrid_ml_recommender",
+    "result_json": "[{\"id\": 11, \"title\": \"Богини: тайны женской божественной сущности\", \"author\": \"Джозеф Кэмпбелл\", \"category\": \"Сравнительная мифология\"}, {\"id\": 12, \"title\": \"Сравнительная мифология восточных славян. Демонологические очерки\", \"author\": \"Виноградова Елена Николаевна\", \"category\": \"Сравнительная мифология\"}]",
+    "created_at": "2026-04-15T14:16:46.317Z"
+  }
+},
+{
+  "model": "logs.recommendationlog",
+  "pk": 25,
+  "fields": {
+    "user": 7,
+    "source": "hybrid_ml_recommender",
+    "result_json": "[{\"id\": 11, \"title\": \"Богини: тайны женской божественной сущности\", \"author\": \"Джозеф Кэмпбелл\", \"category\": \"Сравнительная мифология\"}, {\"id\": 12, \"title\": \"Сравнительная мифология восточных славян. Демонологические очерки\", \"author\": \"Виноградова Елена Николаевна\", \"category\": \"Сравнительная мифология\"}]",
+    "created_at": "2026-04-15T14:17:16.369Z"
+  }
+},
+{
+  "model": "logs.recommendationlog",
+  "pk": 26,
+  "fields": {
+    "user": 7,
+    "source": "hybrid_ml_recommender",
+    "result_json": "[{\"id\": 11, \"title\": \"Богини: тайны женской божественной сущности\", \"author\": \"Джозеф Кэмпбелл\", \"category\": \"Сравнительная мифология\"}, {\"id\": 12, \"title\": \"Сравнительная мифология восточных славян. Демонологические очерки\", \"author\": \"Виноградова Елена Николаевна\", \"category\": \"Сравнительная мифология\"}]",
+    "created_at": "2026-04-15T14:17:24.982Z"
+  }
+},
+{
+  "model": "logs.recommendationlog",
+  "pk": 27,
+  "fields": {
+    "user": 7,
+    "source": "hybrid_ml_recommender",
+    "result_json": "[{\"id\": 11, \"title\": \"Богини: тайны женской божественной сущности\", \"author\": \"Джозеф Кэмпбелл\", \"category\": \"Сравнительная мифология\"}, {\"id\": 12, \"title\": \"Сравнительная мифология восточных славян. Демонологические очерки\", \"author\": \"Виноградова Елена Николаевна\", \"category\": \"Сравнительная мифология\"}]",
+    "created_at": "2026-04-15T14:22:30.186Z"
+  }
+},
+{
+  "model": "logs.recommendationlog",
+  "pk": 28,
+  "fields": {
+    "user": 7,
+    "source": "hybrid_ml_recommender",
+    "result_json": "[{\"id\": 11, \"title\": \"Богини: тайны женской божественной сущности\", \"author\": \"Джозеф Кэмпбелл\", \"category\": \"Сравнительная мифология\"}, {\"id\": 12, \"title\": \"Сравнительная мифология восточных славян. Демонологические очерки\", \"author\": \"Виноградова Елена Николаевна\", \"category\": \"Сравнительная мифология\"}]",
+    "created_at": "2026-04-15T14:22:42.499Z"
+  }
+},
+{
+  "model": "logs.recommendationlog",
+  "pk": 29,
+  "fields": {
+    "user": 7,
+    "source": "hybrid_ml_recommender",
+    "result_json": "[{\"id\": 11, \"title\": \"Богини: тайны женской божественной сущности\", \"author\": \"Джозеф Кэмпбелл\", \"category\": \"Сравнительная мифология\"}, {\"id\": 12, \"title\": \"Сравнительная мифология восточных славян. Демонологические очерки\", \"author\": \"Виноградова Елена Николаевна\", \"category\": \"Сравнительная мифология\"}]",
+    "created_at": "2026-04-15T14:22:49.220Z"
+  }
+},
+{
+  "model": "logs.recommendationlog",
+  "pk": 30,
+  "fields": {
+    "user": 7,
+    "source": "hybrid_ml_recommender",
+    "result_json": "[{\"id\": 11, \"title\": \"Богини: тайны женской божественной сущности\", \"author\": \"Джозеф Кэмпбелл\", \"category\": \"Сравнительная мифология\"}, {\"id\": 12, \"title\": \"Сравнительная мифология восточных славян. Демонологические очерки\", \"author\": \"Виноградова Елена Николаевна\", \"category\": \"Сравнительная мифология\"}]",
+    "created_at": "2026-04-15T14:25:54.173Z"
+  }
+},
+{
+  "model": "logs.recommendationlog",
+  "pk": 31,
+  "fields": {
+    "user": 7,
+    "source": "hybrid_ml_recommender",
+    "result_json": "[{\"id\": 11, \"title\": \"Богини: тайны женской божественной сущности\", \"author\": \"Джозеф Кэмпбелл\", \"category\": \"Сравнительная мифология\"}, {\"id\": 12, \"title\": \"Сравнительная мифология восточных славян. Демонологические очерки\", \"author\": \"Виноградова Елена Николаевна\", \"category\": \"Сравнительная мифология\"}]",
+    "created_at": "2026-04-15T14:25:58.870Z"
+  }
+},
+{
+  "model": "logs.recommendationlog",
+  "pk": 32,
+  "fields": {
+    "user": 7,
+    "source": "hybrid_ml_recommender",
+    "result_json": "[{\"id\": 11, \"title\": \"Богини: тайны женской божественной сущности\", \"author\": \"Джозеф Кэмпбелл\", \"category\": \"Сравнительная мифология\"}, {\"id\": 12, \"title\": \"Сравнительная мифология восточных славян. Демонологические очерки\", \"author\": \"Виноградова Елена Николаевна\", \"category\": \"Сравнительная мифология\"}]",
+    "created_at": "2026-04-15T14:26:03.686Z"
+  }
+},
+{
+  "model": "logs.recommendationlog",
+  "pk": 33,
+  "fields": {
+    "user": 7,
+    "source": "hybrid_ml_recommender",
+    "result_json": "[{\"id\": 11, \"title\": \"Богини: тайны женской божественной сущности\", \"author\": \"Джозеф Кэмпбелл\", \"category\": \"Сравнительная мифология\"}, {\"id\": 12, \"title\": \"Сравнительная мифология восточных славян. Демонологические очерки\", \"author\": \"Виноградова Елена Николаевна\", \"category\": \"Сравнительная мифология\"}]",
+    "created_at": "2026-04-15T14:26:04.923Z"
+  }
+},
+{
+  "model": "logs.recommendationlog",
+  "pk": 34,
+  "fields": {
+    "user": 7,
+    "source": "hybrid_ml_recommender",
+    "result_json": "[{\"id\": 11, \"title\": \"Богини: тайны женской божественной сущности\", \"author\": \"Джозеф Кэмпбелл\", \"category\": \"Сравнительная мифология\"}, {\"id\": 12, \"title\": \"Сравнительная мифология восточных славян. Демонологические очерки\", \"author\": \"Виноградова Елена Николаевна\", \"category\": \"Сравнительная мифология\"}]",
+    "created_at": "2026-04-15T14:26:09.460Z"
+  }
+},
+{
+  "model": "logs.recommendationlog",
+  "pk": 35,
+  "fields": {
+    "user": 7,
+    "source": "hybrid_ml_recommender",
+    "result_json": "[{\"id\": 11, \"title\": \"Богини: тайны женской божественной сущности\", \"author\": \"Джозеф Кэмпбелл\", \"category\": \"Сравнительная мифология\"}, {\"id\": 12, \"title\": \"Сравнительная мифология восточных славян. Демонологические очерки\", \"author\": \"Виноградова Елена Николаевна\", \"category\": \"Сравнительная мифология\"}]",
+    "created_at": "2026-04-15T14:27:06.957Z"
+  }
+},
+{
+  "model": "logs.recommendationlog",
+  "pk": 36,
+  "fields": {
+    "user": 7,
+    "source": "hybrid_ml_recommender",
+    "result_json": "[{\"id\": 11, \"title\": \"Богини: тайны женской божественной сущности\", \"author\": \"Джозеф Кэмпбелл\", \"category\": \"Сравнительная мифология\"}, {\"id\": 12, \"title\": \"Сравнительная мифология восточных славян. Демонологические очерки\", \"author\": \"Виноградова Елена Николаевна\", \"category\": \"Сравнительная мифология\"}]",
+    "created_at": "2026-04-15T14:27:09.938Z"
+  }
+},
+{
+  "model": "logs.recommendationlog",
+  "pk": 37,
+  "fields": {
+    "user": 7,
+    "source": "hybrid_ml_recommender",
+    "result_json": "[{\"id\": 11, \"title\": \"Богини: тайны женской божественной сущности\", \"author\": \"Джозеф Кэмпбелл\", \"category\": \"Сравнительная мифология\"}, {\"id\": 12, \"title\": \"Сравнительная мифология восточных славян. Демонологические очерки\", \"author\": \"Виноградова Елена Николаевна\", \"category\": \"Сравнительная мифология\"}]",
+    "created_at": "2026-04-15T14:27:17.049Z"
+  }
+},
+{
+  "model": "logs.recommendationlog",
+  "pk": 38,
+  "fields": {
+    "user": 7,
+    "source": "hybrid_ml_recommender",
+    "result_json": "[{\"id\": 11, \"title\": \"Богини: тайны женской божественной сущности\", \"author\": \"Джозеф Кэмпбелл\", \"category\": \"Сравнительная мифология\"}, {\"id\": 12, \"title\": \"Сравнительная мифология восточных славян. Демонологические очерки\", \"author\": \"Виноградова Елена Николаевна\", \"category\": \"Сравнительная мифология\"}]",
+    "created_at": "2026-04-15T14:27:20.854Z"
+  }
+},
+{
+  "model": "logs.recommendationlog",
+  "pk": 39,
+  "fields": {
+    "user": 7,
+    "source": "hybrid_ml_recommender",
+    "result_json": "[{\"id\": 11, \"title\": \"Богини: тайны женской божественной сущности\", \"author\": \"Джозеф Кэмпбелл\", \"category\": \"Сравнительная мифология\"}, {\"id\": 12, \"title\": \"Сравнительная мифология восточных славян. Демонологические очерки\", \"author\": \"Виноградова Елена Николаевна\", \"category\": \"Сравнительная мифология\"}]",
+    "created_at": "2026-04-15T15:40:56.232Z"
+  }
+},
+{
+  "model": "logs.recommendationlog",
+  "pk": 40,
+  "fields": {
+    "user": 7,
+    "source": "hybrid_ml_recommender",
+    "result_json": "[{\"id\": 11, \"title\": \"Богини: тайны женской божественной сущности\", \"author\": \"Джозеф Кэмпбелл\", \"category\": \"Сравнительная мифология\"}, {\"id\": 12, \"title\": \"Сравнительная мифология восточных славян. Демонологические очерки\", \"author\": \"Виноградова Елена Николаевна\", \"category\": \"Сравнительная мифология\"}]",
+    "created_at": "2026-04-15T15:41:05.684Z"
+  }
+},
+{
+  "model": "logs.recommendationlog",
+  "pk": 41,
+  "fields": {
+    "user": 7,
+    "source": "hybrid_ml_recommender",
+    "result_json": "[{\"id\": 11, \"title\": \"Богини: тайны женской божественной сущности\", \"author\": \"Джозеф Кэмпбелл\", \"category\": \"Сравнительная мифология\"}, {\"id\": 12, \"title\": \"Сравнительная мифология восточных славян. Демонологические очерки\", \"author\": \"Виноградова Елена Николаевна\", \"category\": \"Сравнительная мифология\"}]",
+    "created_at": "2026-04-15T15:41:06.071Z"
+  }
+},
+{
+  "model": "logs.recommendationlog",
+  "pk": 42,
+  "fields": {
+    "user": 7,
+    "source": "hybrid_ml_recommender",
+    "result_json": "[{\"id\": 11, \"title\": \"Богини: тайны женской божественной сущности\", \"author\": \"Джозеф Кэмпбелл\", \"category\": \"Сравнительная мифология\"}, {\"id\": 12, \"title\": \"Сравнительная мифология восточных славян. Демонологические очерки\", \"author\": \"Виноградова Елена Николаевна\", \"category\": \"Сравнительная мифология\"}]",
+    "created_at": "2026-04-15T15:43:01.234Z"
+  }
+},
+{
+  "model": "logs.recommendationlog",
+  "pk": 43,
+  "fields": {
+    "user": 7,
+    "source": "hybrid_ml_recommender",
+    "result_json": "[{\"id\": 11, \"title\": \"Богини: тайны женской божественной сущности\", \"author\": \"Джозеф Кэмпбелл\", \"category\": \"Сравнительная мифология\"}, {\"id\": 12, \"title\": \"Сравнительная мифология восточных славян. Демонологические очерки\", \"author\": \"Виноградова Елена Николаевна\", \"category\": \"Сравнительная мифология\"}]",
+    "created_at": "2026-04-15T15:43:01.474Z"
+  }
+},
+{
+  "model": "logs.recommendationlog",
+  "pk": 44,
+  "fields": {
+    "user": 7,
+    "source": "hybrid_ml_recommender",
+    "result_json": "[{\"id\": 11, \"title\": \"Богини: тайны женской божественной сущности\", \"author\": \"Джозеф Кэмпбелл\", \"category\": \"Сравнительная мифология\"}, {\"id\": 12, \"title\": \"Сравнительная мифология восточных славян. Демонологические очерки\", \"author\": \"Виноградова Елена Николаевна\", \"category\": \"Сравнительная мифология\"}]",
+    "created_at": "2026-04-15T15:46:01.502Z"
+  }
+},
+{
+  "model": "logs.recommendationlog",
+  "pk": 45,
+  "fields": {
+    "user": 7,
+    "source": "hybrid_ml_recommender",
+    "result_json": "[{\"id\": 11, \"title\": \"Богини: тайны женской божественной сущности\", \"author\": \"Джозеф Кэмпбелл\", \"category\": \"Сравнительная мифология\"}, {\"id\": 12, \"title\": \"Сравнительная мифология восточных славян. Демонологические очерки\", \"author\": \"Виноградова Елена Николаевна\", \"category\": \"Сравнительная мифология\"}]",
+    "created_at": "2026-04-15T15:46:02.870Z"
+  }
+},
+{
+  "model": "logs.recommendationlog",
+  "pk": 46,
+  "fields": {
+    "user": 7,
+    "source": "hybrid_ml_recommender",
+    "result_json": "[{\"id\": 11, \"title\": \"Богини: тайны женской божественной сущности\", \"author\": \"Джозеф Кэмпбелл\", \"category\": \"Сравнительная мифология\"}, {\"id\": 12, \"title\": \"Сравнительная мифология восточных славян. Демонологические очерки\", \"author\": \"Виноградова Елена Николаевна\", \"category\": \"Сравнительная мифология\"}]",
+    "created_at": "2026-04-15T15:46:04.399Z"
+  }
+},
+{
+  "model": "logs.recommendationlog",
+  "pk": 47,
+  "fields": {
+    "user": 7,
+    "source": "hybrid_ml_recommender",
+    "result_json": "[{\"id\": 11, \"title\": \"Богини: тайны женской божественной сущности\", \"author\": \"Джозеф Кэмпбелл\", \"category\": \"Сравнительная мифология\"}, {\"id\": 12, \"title\": \"Сравнительная мифология восточных славян. Демонологические очерки\", \"author\": \"Виноградова Елена Николаевна\", \"category\": \"Сравнительная мифология\"}]",
+    "created_at": "2026-04-15T15:46:06.805Z"
+  }
+},
+{
+  "model": "logs.recommendationlog",
+  "pk": 48,
+  "fields": {
+    "user": 7,
+    "source": "hybrid_ml_recommender",
+    "result_json": "[{\"id\": 11, \"title\": \"Богини: тайны женской божественной сущности\", \"author\": \"Джозеф Кэмпбелл\", \"category\": \"Сравнительная мифология\"}, {\"id\": 12, \"title\": \"Сравнительная мифология восточных славян. Демонологические очерки\", \"author\": \"Виноградова Елена Николаевна\", \"category\": \"Сравнительная мифология\"}]",
+    "created_at": "2026-04-15T15:46:14.062Z"
+  }
+},
+{
+  "model": "logs.recommendationlog",
+  "pk": 49,
+  "fields": {
+    "user": 7,
+    "source": "hybrid_ml_recommender",
+    "result_json": "[{\"id\": 11, \"title\": \"Богини: тайны женской божественной сущности\", \"author\": \"Джозеф Кэмпбелл\", \"category\": \"Сравнительная мифология\"}, {\"id\": 12, \"title\": \"Сравнительная мифология восточных славян. Демонологические очерки\", \"author\": \"Виноградова Елена Николаевна\", \"category\": \"Сравнительная мифология\"}]",
+    "created_at": "2026-04-15T15:46:19.746Z"
+  }
+},
+{
+  "model": "logs.recommendationlog",
+  "pk": 50,
+  "fields": {
+    "user": 7,
+    "source": "hybrid_ml_recommender",
+    "result_json": "[{\"id\": 11, \"title\": \"Богини: тайны женской божественной сущности\", \"author\": \"Джозеф Кэмпбелл\", \"category\": \"Сравнительная мифология\"}, {\"id\": 12, \"title\": \"Сравнительная мифология восточных славян. Демонологические очерки\", \"author\": \"Виноградова Елена Николаевна\", \"category\": \"Сравнительная мифология\"}]",
+    "created_at": "2026-04-15T15:46:28.614Z"
+  }
+},
+{
+  "model": "logs.recommendationlog",
+  "pk": 51,
+  "fields": {
+    "user": 7,
+    "source": "hybrid_ml_recommender",
+    "result_json": "[{\"id\": 11, \"title\": \"Богини: тайны женской божественной сущности\", \"author\": \"Джозеф Кэмпбелл\", \"category\": \"Сравнительная мифология\"}, {\"id\": 12, \"title\": \"Сравнительная мифология восточных славян. Демонологические очерки\", \"author\": \"Виноградова Елена Николаевна\", \"category\": \"Сравнительная мифология\"}]",
+    "created_at": "2026-04-15T15:48:29.546Z"
+  }
+},
+{
+  "model": "logs.recommendationlog",
+  "pk": 52,
+  "fields": {
+    "user": 7,
+    "source": "hybrid_ml_recommender",
+    "result_json": "[{\"id\": 11, \"title\": \"Богини: тайны женской божественной сущности\", \"author\": \"Джозеф Кэмпбелл\", \"category\": \"Сравнительная мифология\"}, {\"id\": 12, \"title\": \"Сравнительная мифология восточных славян. Демонологические очерки\", \"author\": \"Виноградова Елена Николаевна\", \"category\": \"Сравнительная мифология\"}]",
+    "created_at": "2026-04-15T15:48:32.061Z"
+  }
+},
+{
+  "model": "logs.recommendationlog",
+  "pk": 53,
+  "fields": {
+    "user": 7,
+    "source": "hybrid_ml_recommender",
+    "result_json": "[{\"id\": 11, \"title\": \"Богини: тайны женской божественной сущности\", \"author\": \"Джозеф Кэмпбелл\", \"category\": \"Сравнительная мифология\"}, {\"id\": 12, \"title\": \"Сравнительная мифология восточных славян. Демонологические очерки\", \"author\": \"Виноградова Елена Николаевна\", \"category\": \"Сравнительная мифология\"}]",
+    "created_at": "2026-04-15T15:49:24.267Z"
+  }
+},
+{
+  "model": "logs.recommendationlog",
+  "pk": 54,
+  "fields": {
+    "user": 7,
+    "source": "hybrid_ml_recommender",
+    "result_json": "[{\"id\": 11, \"title\": \"Богини: тайны женской божественной сущности\", \"author\": \"Джозеф Кэмпбелл\", \"category\": \"Сравнительная мифология\"}, {\"id\": 12, \"title\": \"Сравнительная мифология восточных славян. Демонологические очерки\", \"author\": \"Виноградова Елена Николаевна\", \"category\": \"Сравнительная мифология\"}]",
+    "created_at": "2026-04-15T15:49:42.094Z"
+  }
+},
+{
+  "model": "logs.recommendationlog",
+  "pk": 55,
+  "fields": {
+    "user": 7,
+    "source": "hybrid_ml_recommender",
+    "result_json": "[{\"id\": 11, \"title\": \"Богини: тайны женской божественной сущности\", \"author\": \"Джозеф Кэмпбелл\", \"category\": \"Сравнительная мифология\"}, {\"id\": 12, \"title\": \"Сравнительная мифология восточных славян. Демонологические очерки\", \"author\": \"Виноградова Елена Николаевна\", \"category\": \"Сравнительная мифология\"}]",
+    "created_at": "2026-04-15T15:55:12.390Z"
+  }
+},
+{
+  "model": "logs.recommendationlog",
+  "pk": 56,
+  "fields": {
+    "user": 7,
+    "source": "hybrid_ml_recommender",
+    "result_json": "[{\"id\": 11, \"title\": \"Богини: тайны женской божественной сущности\", \"author\": \"Джозеф Кэмпбелл\", \"category\": \"Сравнительная мифология\"}, {\"id\": 12, \"title\": \"Сравнительная мифология восточных славян. Демонологические очерки\", \"author\": \"Виноградова Елена Николаевна\", \"category\": \"Сравнительная мифология\"}]",
+    "created_at": "2026-04-15T15:58:42.774Z"
+  }
+},
+{
+  "model": "logs.recommendationlog",
+  "pk": 57,
+  "fields": {
+    "user": 7,
+    "source": "hybrid_ml_recommender",
+    "result_json": "[{\"id\": 11, \"title\": \"Богини: тайны женской божественной сущности\", \"author\": \"Джозеф Кэмпбелл\", \"category\": \"Сравнительная мифология\"}, {\"id\": 12, \"title\": \"Сравнительная мифология восточных славян. Демонологические очерки\", \"author\": \"Виноградова Елена Николаевна\", \"category\": \"Сравнительная мифология\"}]",
+    "created_at": "2026-04-15T15:58:49.672Z"
+  }
+},
+{
+  "model": "logs.recommendationlog",
+  "pk": 58,
+  "fields": {
+    "user": 7,
+    "source": "hybrid_ml_recommender",
+    "result_json": "[{\"id\": 11, \"title\": \"Богини: тайны женской божественной сущности\", \"author\": \"Джозеф Кэмпбелл\", \"category\": \"Сравнительная мифология\"}, {\"id\": 12, \"title\": \"Сравнительная мифология восточных славян. Демонологические очерки\", \"author\": \"Виноградова Елена Николаевна\", \"category\": \"Сравнительная мифология\"}]",
+    "created_at": "2026-04-15T15:58:51.931Z"
+  }
+},
+{
+  "model": "logs.recommendationlog",
+  "pk": 59,
+  "fields": {
+    "user": 7,
+    "source": "hybrid_ml_recommender",
+    "result_json": "[{\"id\": 11, \"title\": \"Богини: тайны женской божественной сущности\", \"author\": \"Джозеф Кэмпбелл\", \"category\": \"Сравнительная мифология\"}, {\"id\": 12, \"title\": \"Сравнительная мифология восточных славян. Демонологические очерки\", \"author\": \"Виноградова Елена Николаевна\", \"category\": \"Сравнительная мифология\"}]",
+    "created_at": "2026-04-15T15:58:53.500Z"
+  }
+},
+{
+  "model": "logs.recommendationlog",
+  "pk": 60,
+  "fields": {
+    "user": 7,
+    "source": "hybrid_ml_recommender",
+    "result_json": "[{\"id\": 11, \"title\": \"Богини: тайны женской божественной сущности\", \"author\": \"Джозеф Кэмпбелл\", \"category\": \"Сравнительная мифология\"}, {\"id\": 12, \"title\": \"Сравнительная мифология восточных славян. Демонологические очерки\", \"author\": \"Виноградова Елена Николаевна\", \"category\": \"Сравнительная мифология\"}]",
+    "created_at": "2026-04-15T16:00:34.127Z"
+  }
+},
+{
+  "model": "logs.recommendationlog",
+  "pk": 61,
+  "fields": {
+    "user": 2,
+    "source": "hybrid_ml_recommender",
+    "result_json": "[]",
+    "created_at": "2026-04-15T16:00:52.170Z"
+  }
+},
+{
+  "model": "logs.recommendationlog",
+  "pk": 62,
+  "fields": {
+    "user": 2,
+    "source": "hybrid_ml_recommender",
+    "result_json": "[]",
+    "created_at": "2026-04-15T16:00:53.513Z"
+  }
+},
+{
+  "model": "logs.recommendationlog",
+  "pk": 63,
+  "fields": {
+    "user": 2,
+    "source": "hybrid_ml_recommender",
+    "result_json": "[]",
+    "created_at": "2026-04-15T16:00:57.512Z"
+  }
+},
+{
+  "model": "logs.recommendationlog",
+  "pk": 64,
+  "fields": {
+    "user": 2,
+    "source": "hybrid_ml_recommender",
+    "result_json": "[]",
+    "created_at": "2026-04-15T16:00:59.985Z"
+  }
+},
+{
+  "model": "logs.recommendationlog",
+  "pk": 65,
+  "fields": {
+    "user": 2,
+    "source": "hybrid_ml_recommender",
+    "result_json": "[]",
+    "created_at": "2026-04-15T16:01:20.913Z"
+  }
+},
+{
+  "model": "logs.recommendationlog",
+  "pk": 66,
+  "fields": {
+    "user": 2,
+    "source": "hybrid_ml_recommender",
+    "result_json": "[]",
+    "created_at": "2026-04-15T16:01:23.787Z"
+  }
+},
+{
+  "model": "logs.recommendationlog",
+  "pk": 67,
+  "fields": {
+    "user": 2,
+    "source": "hybrid_ml_recommender",
+    "result_json": "[]",
+    "created_at": "2026-04-15T16:01:24.628Z"
+  }
+},
+{
+  "model": "logs.recommendationlog",
+  "pk": 68,
+  "fields": {
+    "user": 2,
+    "source": "hybrid_ml_recommender",
+    "result_json": "[]",
+    "created_at": "2026-04-15T16:03:24.607Z"
+  }
+},
+{
+  "model": "logs.recommendationlog",
+  "pk": 69,
+  "fields": {
+    "user": 2,
+    "source": "hybrid_ml_recommender",
+    "result_json": "[]",
+    "created_at": "2026-04-15T22:57:01.842Z"
+  }
+},
+{
+  "model": "logs.recommendationlog",
+  "pk": 70,
+  "fields": {
+    "user": 2,
+    "source": "hybrid_ml_recommender",
+    "result_json": "[]",
+    "created_at": "2026-04-15T22:57:03.067Z"
+  }
+},
+{
+  "model": "logs.recommendationlog",
+  "pk": 71,
+  "fields": {
+    "user": 2,
+    "source": "hybrid_ml_recommender",
+    "result_json": "[]",
+    "created_at": "2026-04-15T23:03:33.272Z"
+  }
+},
+{
+  "model": "logs.recommendationlog",
+  "pk": 72,
+  "fields": {
+    "user": 12,
+    "source": "hybrid_ml_recommender",
+    "result_json": "[{\"id\": 9, \"title\": \"Воскресение\", \"author\": \"Толстой Лев Николаевич\", \"category\": \"Роман\"}, {\"id\": 7, \"title\": \"Анна Каренина\", \"author\": \"Толстой Лев Николаевич\", \"category\": \"Роман\"}]",
+    "created_at": "2026-04-15T23:04:35.648Z"
+  }
+},
+{
+  "model": "logs.recommendationlog",
+  "pk": 73,
+  "fields": {
+    "user": 12,
+    "source": "hybrid_ml_recommender",
+    "result_json": "[{\"id\": 9, \"title\": \"Воскресение\", \"author\": \"Толстой Лев Николаевич\", \"category\": \"Роман\"}, {\"id\": 7, \"title\": \"Анна Каренина\", \"author\": \"Толстой Лев Николаевич\", \"category\": \"Роман\"}]",
+    "created_at": "2026-04-15T23:04:55.247Z"
+  }
+},
+{
+  "model": "logs.recommendationlog",
+  "pk": 74,
+  "fields": {
+    "user": 12,
+    "source": "hybrid_ml_recommender",
+    "result_json": "[{\"id\": 9, \"title\": \"Воскресение\", \"author\": \"Толстой Лев Николаевич\", \"category\": \"Роман\"}, {\"id\": 7, \"title\": \"Анна Каренина\", \"author\": \"Толстой Лев Николаевич\", \"category\": \"Роман\"}]",
+    "created_at": "2026-04-15T23:05:09.583Z"
+  }
+},
+{
+  "model": "logs.recommendationlog",
+  "pk": 75,
+  "fields": {
+    "user": 12,
+    "source": "hybrid_ml_recommender",
+    "result_json": "[{\"id\": 9, \"title\": \"Воскресение\", \"author\": \"Толстой Лев Николаевич\", \"category\": \"Роман\"}, {\"id\": 7, \"title\": \"Анна Каренина\", \"author\": \"Толстой Лев Николаевич\", \"category\": \"Роман\"}]",
+    "created_at": "2026-04-15T23:05:15.953Z"
+  }
+},
+{
+  "model": "logs.recommendationlog",
+  "pk": 76,
+  "fields": {
+    "user": 12,
+    "source": "hybrid_ml_recommender",
+    "result_json": "[{\"id\": 9, \"title\": \"Воскресение\", \"author\": \"Толстой Лев Николаевич\", \"category\": \"Роман\"}, {\"id\": 7, \"title\": \"Анна Каренина\", \"author\": \"Толстой Лев Николаевич\", \"category\": \"Роман\"}]",
+    "created_at": "2026-04-15T23:05:52.623Z"
+  }
+},
+{
+  "model": "logs.recommendationlog",
+  "pk": 77,
+  "fields": {
+    "user": 12,
+    "source": "hybrid_ml_recommender",
+    "result_json": "[{\"id\": 9, \"title\": \"Воскресение\", \"author\": \"Толстой Лев Николаевич\", \"category\": \"Роман\"}, {\"id\": 7, \"title\": \"Анна Каренина\", \"author\": \"Толстой Лев Николаевич\", \"category\": \"Роман\"}]",
+    "created_at": "2026-04-15T23:06:22.838Z"
+  }
+},
+{
+  "model": "logs.recommendationlog",
+  "pk": 78,
+  "fields": {
+    "user": 2,
+    "source": "hybrid_ml_recommender",
+    "result_json": "[]",
+    "created_at": "2026-04-22T15:55:59.822Z"
+  }
+},
+{
+  "model": "logs.recommendationlog",
+  "pk": 79,
+  "fields": {
+    "user": 5,
+    "source": "hybrid_ml_recommender",
+    "result_json": "[{\"id\": 8, \"title\": \"Война и Мир\", \"author\": \"Толстой Лев Николаевич\", \"category\": \"Роман\"}, {\"id\": 9, \"title\": \"Воскресение\", \"author\": \"Толстой Лев Николаевич\", \"category\": \"Роман\"}]",
+    "created_at": "2026-04-22T15:56:09.935Z"
+  }
+},
+{
+  "model": "logs.recommendationlog",
+  "pk": 80,
+  "fields": {
+    "user": 5,
+    "source": "hybrid_ml_recommender",
+    "result_json": "[{\"id\": 8, \"title\": \"Война и Мир\", \"author\": \"Толстой Лев Николаевич\", \"category\": \"Роман\"}, {\"id\": 9, \"title\": \"Воскресение\", \"author\": \"Толстой Лев Николаевич\", \"category\": \"Роман\"}]",
+    "created_at": "2026-04-28T12:13:36.248Z"
+  }
+}
+]

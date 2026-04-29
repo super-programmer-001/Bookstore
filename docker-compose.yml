@@ -1,0 +1,36 @@
+services:
+  db:
+    image: postgres:16
+    container_name: bookstore_db
+    restart: always
+    environment:
+      POSTGRES_DB: bookstore_db
+      POSTGRES_USER: bookstore_user
+      POSTGRES_PASSWORD: bookstore_password
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  web:
+    build: .
+    container_name: bookstore_web
+    restart: always
+    command: >
+      sh -c "python manage.py migrate &&
+             python manage.py runserver 0.0.0.0:8000"
+    volumes:
+      - .:/app
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+    environment:
+      DB_NAME: bookstore_db
+      DB_USER: bookstore_user
+      DB_PASSWORD: bookstore_password
+      DB_HOST: db
+      DB_PORT: 5432
+
+volumes:
+  postgres_data:

@@ -1,0 +1,3 @@
+[flake8]
+ignore = E501, E302, W292, F401, F811, F841, E128,E124
+exclude = migrations

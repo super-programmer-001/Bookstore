@@ -1,0 +1,263 @@
+{% extends "base.html" %}
+ 
+{% block title %}Панель оператора{% endblock %}
+ 
+{% block extra_css %}
+<style>
+    .title {
+        font-size: 32px;
+        margin-bottom: 24px;
+    }
+ 
+    .panel-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+ 
+    .box {
+        background: white;
+        border-radius: 18px;
+        padding: 22px;
+        box-shadow: 0 8px 18px rgba(0,0,0,0.06);
+        overflow-x: auto;
+    }
+
+    .box-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 14px;
+        margin-bottom: 18px;
+    }
+
+    .box-title {
+        font-size: 22px;
+        font-weight: bold;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 900px;
+    }
+
+    th, td {
+        padding: 12px;
+        border-bottom: 1px solid #ececec;
+        text-align: left;
+        font-size: 14px;
+        vertical-align: middle;
+    }
+
+    th {
+        color: #555;
+        background: #f8fafc;
+    }
+
+    select,
+    input {
+        padding: 8px 10px;
+        border-radius: 10px;
+        border: 1px solid #d1d5db;
+    }
+
+    .btn {
+        border: none;
+        background: #1d4ed8;
+        color: white;
+        padding: 9px 12px;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: 0.2s;
+        display: inline-block;
+        font-size: 14px;
+    }
+
+    .btn:hover {
+        background: #1e40af;
+        transform: translateY(-1px);
+    }
+
+    .add-book-btn {
+        background: #16a34a;
+        white-space: nowrap;
+    }
+
+    .add-book-btn:hover {
+        background: #15803d;
+    }
+
+    .edit-btn {
+        background: #7c3aed;
+    }
+
+    .edit-btn:hover {
+        background: #6d28d9;
+    }
+
+    .status {
+        padding: 6px 10px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: bold;
+        display: inline-block;
+        background: #eff6ff;
+        color: #1d4ed8;
+    }
+
+    .stock-low {
+        color: #991b1b;
+        font-weight: bold;
+    }
+
+    .messages {
+        margin-bottom: 18px;
+    }
+
+    .message {
+        padding: 12px 14px;
+        border-radius: 12px;
+        background: #dcfce7;
+        color: #166534;
+        margin-bottom: 10px;
+    }
+
+    .inline-form {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+
+    @media (max-width: 768px) {
+        .title {
+            font-size: 28px;
+        }
+
+        .box-header {
+            align-items: flex-start;
+            flex-direction: column;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<h1 class="title">Панель оператора</h1>
+
+{% if messages %}
+    <div class="messages">
+        {% for message in messages %}
+            <div class="message">{{ message }}</div>
+        {% endfor %}
+    </div>
+{% endif %}
+
+<div class="panel-grid">
+    <div class="box">
+        <div class="box-header">
+            <div class="box-title">Последние заказы</div>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>№</th>
+                    <th>Клиент</th>
+                    <th>Сумма</th>
+                    <th>Статус</th>
+                    <th>Дата</th>
+                    <th>Изменить статус</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for order in orders %}
+                    <tr>
+                        <td>{{ order.id }}</td>
+                        <td>{{ order.user.email }}</td>
+                        <td>{{ order.total_amount }} ₽</td>
+                        <td><span class="status">{{ order.get_status_display }}</span></td>
+                        <td>{{ order.created_at|date:"d.m.Y H:i" }}</td>
+                        <td>
+                            <form method="post" action="{% url 'change_order_status' order.id %}" class="inline-form">
+                                {% csrf_token %}
+                                <select name="status">
+                                    {% for value, label in order.STATUS_CHOICES %}
+                                        <option value="{{ value }}" {% if order.status == value %}selected{% endif %}>
+                                            {{ label }}
+                                        </option>
+                                    {% endfor %}
+                                </select>
+                                <button class="btn" type="submit">Сохранить</button>
+                            </form>
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="6">Заказов пока нет.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <div class="box">
+        <div class="box-header">
+            <div class="box-title">Книги и остатки</div>
+            <a href="{% url 'operator_book_create' %}" class="btn add-book-btn">Добавить книгу</a>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Книга</th>
+                    <th>Автор</th>
+                    <th>Категория</th>
+                    <th>Цена</th>
+                    <th>В наличии</th>
+                    <th>Изменить остаток</th>
+                    <th>Редактирование</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for book in books %}
+                    <tr>
+                        <td>{{ book.title }}</td>
+                        <td>
+                            {% if book.author.full_name %}
+                                {{ book.author.full_name }}
+                            {% else %}
+                                {{ book.author }}
+                            {% endif %}
+                        </td>
+                        <td>{{ book.category.name }}</td>
+                        <td>{{ book.price }} ₽</td>
+                        <td>
+                            {% if book.stock <= 3 %}
+                                <span class="stock-low">{{ book.stock }}</span>
+                            {% else %}
+                                {{ book.stock }}
+                            {% endif %}
+                        </td>
+                        <td>
+                            <form method="post" action="{% url 'change_book_stock' book.id %}" class="inline-form">
+                                {% csrf_token %}
+                                <input type="number" name="stock" value="{{ book.stock }}" min="0">
+                                <button class="btn" type="submit">Сохранить</button>
+                            </form>
+                        </td>
+                        <td>
+                            <a href="{% url 'operator_book_edit' book.id %}" class="btn edit-btn">Редактировать</a>
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="7">Книг пока нет.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

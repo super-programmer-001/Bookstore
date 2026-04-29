@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Заказ оформлен</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f6f7fb;
+        }
+
+        .box {
+            max-width: 700px;
+            margin: 80px auto;
+            background: white;
+            border-radius: 18px;
+            padding: 32px;
+            text-align: center;
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.06);
+        }
+
+        h1 {
+            margin-top: 0;
+            color: #166534;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 18px;
+            background: #1d4ed8;
+            color: white;
+            padding: 12px 18px;
+            border-radius: 12px;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h1>Заказ успешно оформлен</h1>
+    <p>Номер заказа: <strong>{{ order.id }}</strong></p>
+    <p>Итого: <strong>{{ order.total_amount }} ₽</strong></p>
+    <a href="{% url 'home' %}" class="btn">Вернуться в каталог</a>
+</div>
+
+</body>
+</html>

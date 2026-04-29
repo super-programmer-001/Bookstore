@@ -1,0 +1,559 @@
+{% extends "base.html" %}
+ 
+{% block title %}Книжный магазин{% endblock %}
+ 
+{% block extra_css %}
+<style>
+    .top-bar {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        margin-bottom: 18px;
+    }
+ 
+    .auth-links {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+    }
+ 
+    .auth-links a {
+        padding: 8px 14px;
+        border-radius: 10px;
+        font-size: 14px;
+        transition: 0.2s;
+    }
+ 
+    .login-btn {
+        border: 1px solid #d0d7de;
+        background: #ffffff;
+    }
+ 
+    .login-btn:hover {
+        background: #f3f4f6;
+    }
+ 
+    .register-btn {
+        background: #e11d48;
+        color: white;
+    }
+ 
+    .register-btn:hover {
+        background: #be123c;
+    }
+ 
+    .user-links {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        font-size: 14px;
+    }
+ 
+    .hero {
+        margin-bottom: 22px;
+    }
+ 
+    .hero-box {
+        background: linear-gradient(135deg, #ffffff, #fdf2f8);
+        border-radius: 22px;
+        padding: 30px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+    }
+ 
+    .hero-title {
+        margin: 0 0 10px;
+        font-size: 34px;
+        line-height: 1.2;
+    }
+ 
+    .hero-text {
+        margin: 0;
+        color: #555;
+        font-size: 16px;
+    }
+ 
+    .search-block {
+        background: white;
+        border-radius: 18px;
+        box-shadow: 0 8px 18px rgba(0, 0, 0, 0.05);
+        padding: 18px;
+        margin-bottom: 24px;
+    }
+ 
+    .search-form {
+        display: grid;
+        grid-template-columns: 1.4fr 1fr 1fr 1fr;
+        gap: 10px;
+        max-width: 100%;
+        align-items: center;
+    }
+
+    .search-input,
+    .category-select,
+    .price-input {
+        padding: 14px 16px;
+        border: 1px solid #d8dee4;
+        border-radius: 14px;
+        font-size: 15px;
+        outline: none;
+        background: #fafafa;
+        transition: 0.2s;
+        width: 100%;
+    }
+
+    .search-input:focus,
+    .category-select:focus,
+    .price-input:focus {
+        background: #fff;
+        border-color: #e11d48;
+        box-shadow: 0 0 0 4px rgba(225, 29, 72, 0.08);
+    }
+
+    .filter-bottom {
+        margin-top: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        flex-wrap: wrap;
+    }
+
+    .stock-checkbox-wrap {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 14px;
+    }
+
+    .stock-checkbox-wrap input {
+        width: 18px;
+        height: 18px;
+        cursor: pointer;
+    }
+
+    .filter-actions {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .search-btn,
+    .reset-btn {
+        padding: 14px 22px;
+        border: none;
+        border-radius: 14px;
+        font-size: 15px;
+        cursor: pointer;
+        transition: 0.2s;
+        white-space: nowrap;
+        display: inline-block;
+    }
+
+    .search-btn {
+        background: #1d4ed8;
+        color: white;
+    }
+
+    .search-btn:hover {
+        background: #1e40af;
+    }
+
+    .reset-btn {
+        background: #e5e7eb;
+        color: #111827;
+    }
+
+    .reset-btn:hover {
+        background: #d1d5db;
+    }
+
+    .section-title {
+        font-size: 26px;
+        margin: 10px 0 24px;
+    }
+
+    .books-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+        gap: 22px;
+    }
+
+    .book-card {
+        background: white;
+        border-radius: 18px;
+        overflow: hidden;
+        box-shadow: 0 8px 18px rgba(0, 0, 0, 0.06);
+        transition: transform 0.25s ease, box-shadow 0.25s ease, opacity 0.4s ease;
+        opacity: 0;
+        transform: translateY(25px);
+        display: flex;
+        flex-direction: column;
+    }
+
+    .book-card.show {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .book-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 16px 30px rgba(0, 0, 0, 0.10);
+    }
+
+    .book-image-wrap {
+        width: 100%;
+        height: 260px;
+        background: #f3f4f6;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .book-image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.35s ease;
+    }
+
+    .book-card:hover .book-image {
+        transform: scale(1.05);
+    }
+
+    .book-placeholder {
+        color: #888;
+        font-size: 15px;
+    }
+
+    .book-body {
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+    }
+
+    .book-title {
+        font-size: 17px;
+        font-weight: bold;
+        margin-bottom: 8px;
+        line-height: 1.3;
+        min-height: 44px;
+    }
+
+    .book-author {
+        font-size: 14px;
+        color: #555;
+        margin-bottom: 10px;
+    }
+
+    .book-category {
+        display: inline-block;
+        margin-bottom: 12px;
+        padding: 8px 14px;
+        background: #fce7f3;
+        color: #be123c;
+        border-radius: 999px;
+        font-size: 13px;
+        font-weight: bold;
+        width: fit-content;
+    }
+
+    .book-price {
+        font-size: 22px;
+        font-weight: bold;
+        color: #e11d48;
+        margin-bottom: 10px;
+    }
+
+    .book-stock {
+        display: inline-block;
+        padding: 7px 10px;
+        border-radius: 10px;
+        font-size: 13px;
+        margin-bottom: 14px;
+        width: fit-content;
+    }
+
+    .in-stock {
+        background: #dcfce7;
+        color: #166534;
+    }
+
+    .out-stock {
+        background: #fee2e2;
+        color: #991b1b;
+        font-weight: bold;
+    }
+
+    .book-actions {
+        display: flex;
+        gap: 10px;
+        margin-top: auto;
+    }
+
+    .details-btn,
+    .cart-btn {
+        flex: 1;
+        text-align: center;
+        padding: 10px 12px;
+        border-radius: 12px;
+        transition: 0.2s;
+        font-size: 14px;
+        border: none;
+        cursor: pointer;
+    }
+
+    .details-btn {
+        background: #1d4ed8;
+        color: white;
+    }
+
+    .details-btn:hover {
+        background: #1e40af;
+    }
+
+    .cart-btn {
+        background: #e11d48;
+        color: white;
+    }
+
+    .cart-btn:hover {
+        background: #be123c;
+    }
+
+    .cart-btn-disabled {
+        background: #9ca3af;
+        cursor: not-allowed;
+    }
+
+    .empty-box {
+        background: white;
+        border-radius: 18px;
+        padding: 40px;
+        text-align: center;
+        color: #666;
+        box-shadow: 0 8px 18px rgba(0, 0, 0, 0.05);
+    }
+
+    .footer {
+        margin-top: 50px;
+        padding: 30px 0;
+        text-align: center;
+        color: #666;
+        font-size: 14px;
+    }
+
+    @media (max-width: 992px) {
+        .search-form {
+            grid-template-columns: 1fr 1fr;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .hero-title {
+            font-size: 28px;
+        }
+
+        .search-form {
+            grid-template-columns: 1fr;
+        }
+
+        .book-actions {
+            flex-direction: column;
+        }
+
+        .section-title {
+            font-size: 24px;
+        }
+
+        .top-bar {
+            justify-content: flex-start;
+        }
+
+        .filter-bottom {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="top-bar">
+    <div class="auth-links">
+        {% if user.is_authenticated %}
+            <div class="user-links">
+                <span>
+                    Здравствуйте,
+                    {% if user.first_name %}
+                        {{ user.first_name }}
+                    {% else %}
+                        {{ user.username }}
+                    {% endif %}
+                </span>
+                <a class="login-btn" href="{% url 'logout_page' %}">Выйти</a>
+            </div>
+        {% else %}
+            <a class="login-btn" href="{% url 'login_page' %}">Войти</a>
+            <a class="register-btn" href="{% url 'register_page' %}">Регистрация</a>
+        {% endif %}
+    </div>
+</div>
+
+<section class="hero">
+    <div class="hero-box">
+        <h1 class="hero-title">Добро пожаловать в книжный магазин</h1>
+        <p class="hero-text">
+            Найдите интересную книгу, автора, категорию или подходящую цену.
+        </p>
+    </div>
+</section>
+
+<div class="search-block">
+    <form method="get" class="search-form">
+        <input
+            type="text"
+            name="q"
+            value="{{ query }}"
+            class="search-input"
+            placeholder="Поиск по названию, автору или жанру..."
+        >
+
+        <select name="category" class="category-select">
+            <option value="">Все категории</option>
+            {% for category in categories %}
+                <option value="{{ category.id }}"
+                    {% if selected_category == category.id|stringformat:"s" %}selected{% endif %}>
+                    {{ category.name }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <input
+            type="number"
+            name="price_from"
+            value="{{ price_from }}"
+            class="price-input"
+            placeholder="Цена от минимальной{% if min_price %}: {{ min_price }}{% endif %}"
+            min="0"
+        >
+
+        <input
+            type="number"
+            name="price_to"
+            value="{{ price_to }}"
+            class="price-input"
+            placeholder="Цена до максимальной{% if max_price %}: {{ max_price }}{% endif %}"
+            min="0"
+        >
+
+        <div class="filter-bottom" style="grid-column: 1 / -1;">
+            <label class="stock-checkbox-wrap">
+                <input type="checkbox" name="in_stock" {% if in_stock == "on" %}checked{% endif %}>
+                <span>Только в наличии</span>
+            </label>
+
+            <div class="filter-actions">
+                <button type="submit" class="search-btn">Найти</button>
+                <a href="{% url 'home' %}" class="reset-btn">Сбросить</a>
+            </div>
+        </div>
+    </form>
+</div>
+
+<h2 class="section-title">
+    {% if query %}
+        Результаты поиска: "{{ query }}"
+    {% else %}
+        Каталог книг
+    {% endif %}
+</h2>
+
+{% if books %}
+    <div class="books-grid">
+        {% for book in books %}
+            <div class="book-card">
+                <div class="book-image-wrap">
+                    {% if book.image %}
+                        <img src="{{ book.image.url }}" alt="{{ book.title }}" class="book-image">
+                    {% else %}
+                        <div class="book-placeholder">Нет изображения</div>
+                    {% endif %}
+                </div>
+
+                <div class="book-body">
+                    <div class="book-title">{{ book.title }}</div>
+
+                    <div class="book-author">
+                        {% if book.author.full_name %}
+                            {{ book.author.full_name }}
+                        {% else %}
+                            {{ book.author }}
+                        {% endif %}
+                    </div>
+
+                    <div class="book-category">{{ book.category.name }}</div>
+
+                    <div class="book-price">{{ book.price }} ₽</div>
+
+                    {% if book.stock > 0 %}
+                        <div class="book-stock in-stock">
+                            В наличии: {{ book.stock }} шт.
+                        </div>
+                    {% else %}
+                        <div class="book-stock out-stock">
+                            Нет в наличии
+                        </div>
+                    {% endif %}
+
+                    <div class="book-actions">
+                        <a href="{% url 'book_detail' book.id %}" class="details-btn">Подробнее</a>
+
+                        {% if book.stock > 0 %}
+                            <form method="post" action="{% url 'add_to_cart' book.id %}" style="flex: 1;">
+                                {% csrf_token %}
+                                <input type="hidden" name="next" value="{{ request.path }}">
+                                <button type="submit" class="cart-btn" style="width: 100%;">В корзину</button>
+                            </form>
+                        {% else %}
+                            <button class="cart-btn cart-btn-disabled" style="flex: 1; width: 100%;" disabled>
+                                Нет
+                            </button>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="empty-box">
+        <h3>Книги не найдены</h3>
+        <p>Попробуйте изменить поисковый запрос, категорию, диапазон цены или снять фильтр наличия.</p>
+    </div>
+{% endif %}
+ 
+<div class="footer">
+    © 2026 Книжный магазин
+</div>
+{% endblock %}
+ 
+{% block extra_js %}
+<script>
+    const cards = document.querySelectorAll(".book-card");
+ 
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry, index) => {
+            if (entry.isIntersecting) {
+                setTimeout(() => {
+                    entry.target.classList.add("show");
+                }, index * 70);
+            }
+        });
+    }, {
+        threshold: 0.15
+    });
+ 
+    cards.forEach(card => observer.observe(card));
+</script>
+{% endblock %}

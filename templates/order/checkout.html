@@ -1,0 +1,522 @@
+{% extends "base.html" %}
+ 
+{% block title %}Оформление заказа{% endblock %}
+ 
+{% block extra_css %}
+<style>
+    .title {
+        font-size: 32px;
+        margin-bottom: 24px;
+    }
+ 
+    .checkout-layout {
+        display: grid;
+        grid-template-columns: 1fr 360px;
+        gap: 24px;
+        align-items: start;
+    }
+ 
+    .form-box,
+    .summary-box {
+        background: white;
+        border-radius: 22px;
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.07);
+    }
+ 
+    .form-box {
+        padding: 28px;
+    }
+ 
+    .summary-box {
+        padding: 24px;
+        position: sticky;
+        top: 90px;
+        border: 1px solid #eef2f7;
+    }
+ 
+    .section {
+        margin-bottom: 34px;
+    }
+ 
+    .section-title {
+        font-size: 23px;
+        margin-bottom: 16px;
+        color: #111827;
+    }
+ 
+    .choice-group {
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+    }
+ 
+    .choice-card {
+        flex: 1;
+        min-width: 230px;
+    }
+ 
+    .choice-card input {
+        display: none;
+    }
+ 
+    .choice-card label {
+        display: block;
+        padding: 18px;
+        border: 2px solid #e5e7eb;
+        border-radius: 18px;
+        cursor: pointer;
+        transition: 0.25s;
+        background: linear-gradient(180deg, #ffffff 0%, #fcfcfd 100%);
+        line-height: 1.5;
+        min-height: 86px;
+    }
+ 
+    .choice-card label small {
+        color: #6b7280;
+        display: inline-block;
+        margin-top: 4px;
+    }
+ 
+    .choice-card input:checked + label {
+        border-color: #e11d48;
+        background: linear-gradient(180deg, #fff1f2 0%, #ffffff 100%);
+        box-shadow: 0 10px 20px rgba(225, 29, 72, 0.10);
+        transform: translateY(-2px);
+    }
+ 
+    .sub-choice-group {
+        display: none;
+        margin-top: 18px;
+        gap: 14px;
+        flex-wrap: wrap;
+        animation: fadeIn 0.25s ease;
+    }
+ 
+    .sub-choice-group.active {
+        display: flex;
+    }
+ 
+    .sub-fields {
+        margin-top: 18px;
+        display: none;
+        animation: fadeIn 0.25s ease;
+    }
+ 
+    .sub-fields.active {
+        display: block;
+    }
+ 
+    .field {
+        margin-bottom: 15px;
+    }
+ 
+    .field label {
+        display: block;
+        margin-bottom: 8px;
+        font-size: 14px;
+        font-weight: bold;
+        color: #1f2937;
+    }
+ 
+    .required-mark {
+        color: #e11d48;
+        margin-left: 4px;
+    }
+ 
+    .field input,
+    .field select,
+    .field textarea {
+        width: 100%;
+        padding: 13px 15px;
+        border: 1px solid #d1d5db;
+        border-radius: 14px;
+        font-size: 14px;
+        outline: none;
+        transition: 0.2s;
+        background: #fcfcfd;
+    }
+ 
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+        border-color: #7c3aed;
+        box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.08);
+        background: white;
+    }
+ 
+    .switch-btn {
+        margin-top: 10px;
+        border: none;
+        background: #eef2ff;
+        color: #3730a3;
+        padding: 11px 14px;
+        border-radius: 12px;
+        cursor: pointer;
+        transition: 0.2s;
+        font-weight: bold;
+    }
+ 
+    .switch-btn:hover {
+        background: #e0e7ff;
+    }
+ 
+    .summary-title {
+        font-size: 24px;
+        margin-bottom: 18px;
+    }
+ 
+    .summary-row {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 14px;
+        font-size: 15px;
+    }
+ 
+    .discount-box {
+        margin-top: 14px;
+        padding: 13px 15px;
+        background: linear-gradient(135deg, #fce7f3, #ffe4e6);
+        color: #be123c;
+        border-radius: 14px;
+        font-size: 14px;
+        font-weight: bold;
+    }
+ 
+    .summary-total {
+        font-size: 30px;
+        font-weight: bold;
+        color: #e11d48;
+        margin-top: 24px;
+        margin-bottom: 18px;
+    }
+ 
+    .submit-btn {
+        width: 100%;
+        border: none;
+        background: linear-gradient(135deg, #2563eb, #1d4ed8);
+        color: white;
+        padding: 15px;
+        border-radius: 16px;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.25s;
+        box-shadow: 0 10px 20px rgba(37, 99, 235, 0.18);
+    }
+ 
+    .submit-btn:hover {
+        transform: translateY(-2px);
+        background: linear-gradient(135deg, #1d4ed8, #1e40af);
+    }
+ 
+    .summary-note {
+        margin-top: 14px;
+        font-size: 13px;
+        color: #6b7280;
+        line-height: 1.5;
+    }
+ 
+    .messages {
+        margin-bottom: 18px;
+    }
+ 
+    .message {
+        padding: 12px 14px;
+        border-radius: 14px;
+        margin-bottom: 10px;
+        font-size: 14px;
+        background: #fee2e2;
+        color: #991b1b;
+        box-shadow: 0 6px 14px rgba(239, 68, 68, 0.08);
+    }
+ 
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(-6px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+ 
+    @media (max-width: 950px) {
+        .checkout-layout {
+            grid-template-columns: 1fr;
+        }
+ 
+        .summary-box {
+            position: static;
+        }
+    }
+ 
+    @media (max-width: 768px) {
+        .title {
+            font-size: 28px;
+        }
+    }
+</style>
+{% endblock %}
+ 
+{% block content %}
+<h1 class="title">Оформление заказа</h1>
+ 
+{% if messages %}
+    <div class="messages">
+        {% for message in messages %}
+            <div class="message">{{ message }}</div>
+        {% endfor %}
+    </div>
+{% endif %}
+ 
+<form method="post">
+    {% csrf_token %}
+ 
+    <div class="checkout-layout">
+        <div class="form-box">
+            <div class="section">
+                <div class="section-title">Способ получения</div>
+ 
+                <div class="choice-group">
+                    <div class="choice-card">
+                        <input type="radio" name="delivery_method" value="pickup" id="pickupOption">
+                        <label for="pickupOption">Самовывоз</label>
+                    </div>
+ 
+                    <div class="choice-card">
+                        <input type="radio" name="delivery_method" value="courier" id="courierOption">
+                        <label for="courierOption">Курьером</label>
+                    </div>
+                </div>
+ 
+                <div class="sub-choice-group" id="pickupTypeGroup">
+                    <div class="choice-card">
+                        <input type="radio" name="pickup_type" value="store" id="storeOption">
+                        <label for="storeOption">В магазине</label>
+                    </div>
+ 
+                    <div class="choice-card">
+                        <input type="radio" name="pickup_type" value="point" id="pointOption">
+                        <label for="pointOption">В пункте выдачи</label>
+                    </div>
+                </div>
+ 
+                <div class="sub-fields" id="storeFields">
+                    <div class="field">
+                        <label>Выберите магазин</label>
+                        <select name="store_location" id="storeSelect">
+                            <option value="">Выберите магазин</option>
+                            {% for store in stores %}
+                                <option value="{{ store }}">{{ store }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+ 
+                    <button type="button" class="switch-btn" id="changeStoreBtn">Выбрать другой магазин</button>
+                </div>
+ 
+                <div class="sub-fields" id="pointFields">
+                    <div class="field">
+                        <label>Выберите пункт выдачи</label>
+                        <select name="point_location" id="pointSelect">
+                            <option value="">Выберите пункт выдачи</option>
+                            {% for point in pickup_points %}
+                                <option value="{{ point }}">{{ point }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+ 
+                    <button type="button" class="switch-btn" id="changePointBtn">Выбрать другой пункт выдачи</button>
+                </div>
+ 
+                <div class="sub-fields" id="courierFields">
+                    <div class="field">
+                        <label>Улица и номер дома</label>
+                        <input type="text" name="street_house">
+                    </div>
+ 
+                    <div class="field">
+                        <label>Квартира</label>
+                        <input type="text" name="apartment">
+                    </div>
+ 
+                    <div class="field">
+                        <label>Комментарий для курьера</label>
+                        <textarea name="courier_comment" rows="4"></textarea>
+                    </div>
+                </div>
+            </div>
+ 
+            <div class="section">
+                <div class="section-title">Способ оплаты</div>
+ 
+                <div class="choice-group">
+                    <div class="choice-card">
+                        <input type="radio" name="payment_method" value="sbp" id="sbpOption">
+                        <label for="sbpOption">Через СБП<br><small>Оплатить через систему быстрых платежей сейчас</small></label>
+                    </div>
+ 
+                    <div class="choice-card">
+                        <input type="radio" name="payment_method" value="card" id="cardOption" checked>
+                        <label for="cardOption">Картой на сайте<br><small>Оплатить сейчас на сайте</small></label>
+                    </div>
+ 
+                    <div class="choice-card">
+                        <input type="radio" name="payment_method" value="receive" id="receiveOption">
+                        <label for="receiveOption">При получении<br><small>Оплатить картой или наличными при получении заказа</small></label>
+                    </div>
+                </div>
+            </div>
+ 
+            <div class="section">
+                <div class="section-title">Контактные данные</div>
+ 
+                <div class="field">
+                    <label>ФИО</label>
+                    <input type="text" name="full_name" value="{{ user_full_name }}">
+                </div>
+ 
+                <div class="field">
+                    <label>Электронная почта</label>
+                    <input type="email" name="email" value="{{ user_email }}">
+                </div>
+ 
+                <div class="field">
+                    <label>Номер телефона<span class="required-mark">*</span></label>
+                    <input type="text" name="phone" required>
+                </div>
+            </div>
+        </div>
+ 
+        <div class="summary-box">
+            <div class="summary-title">Ваш заказ</div>
+ 
+            <div class="summary-row">
+                <span>Количество товаров</span>
+                <span>{{ total_quantity }}</span>
+            </div>
+ 
+            <div class="summary-row">
+                <span>Общая сумма</span>
+                <span>{{ total_amount }} ₽</span>
+            </div>
+ 
+            {% if discount_amount > 0 %}
+                <div class="discount-box">
+                    Скидка: {{ discount_amount }} ₽
+                </div>
+            {% endif %}
+ 
+            <div class="summary-total">
+                Итого: {{ final_total_amount }} ₽
+            </div>
+ 
+            <button type="submit" class="submit-btn" id="submitOrderBtn">Оплатить заказ</button>
+ 
+            <div class="summary-note">
+                После оформления заказа количество книг автоматически обновится.
+            </div>
+        </div>
+    </div>
+</form>
+{% endblock %}
+ 
+{% block extra_js %}
+<script>
+    const pickupOption = document.getElementById("pickupOption");
+    const courierOption = document.getElementById("courierOption");
+ 
+    const pickupTypeGroup = document.getElementById("pickupTypeGroup");
+    const courierFields = document.getElementById("courierFields");
+ 
+    const storeOption = document.getElementById("storeOption");
+    const pointOption = document.getElementById("pointOption");
+ 
+    const storeFields = document.getElementById("storeFields");
+    const pointFields = document.getElementById("pointFields");
+ 
+    const changeStoreBtn = document.getElementById("changeStoreBtn");
+    const changePointBtn = document.getElementById("changePointBtn");
+    const storeSelect = document.getElementById("storeSelect");
+    const pointSelect = document.getElementById("pointSelect");
+ 
+    const sbpOption = document.getElementById("sbpOption");
+    const cardOption = document.getElementById("cardOption");
+    const receiveOption = document.getElementById("receiveOption");
+    const submitOrderBtn = document.getElementById("submitOrderBtn");
+ 
+    function updateDeliveryFields() {
+        if (pickupOption.checked) {
+            pickupTypeGroup.classList.add("active");
+            courierFields.classList.remove("active");
+            updatePickupFields();
+        } else if (courierOption.checked) {
+            pickupTypeGroup.classList.remove("active");
+            storeFields.classList.remove("active");
+            pointFields.classList.remove("active");
+            courierFields.classList.add("active");
+        } else {
+            pickupTypeGroup.classList.remove("active");
+            storeFields.classList.remove("active");
+            pointFields.classList.remove("active");
+            courierFields.classList.remove("active");
+        }
+    }
+ 
+    function updatePickupFields() {
+        if (!pickupOption.checked) {
+            storeFields.classList.remove("active");
+            pointFields.classList.remove("active");
+            return;
+        }
+ 
+        if (storeOption.checked) {
+            storeFields.classList.add("active");
+            pointFields.classList.remove("active");
+            pointSelect.selectedIndex = 0;
+        } else if (pointOption.checked) {
+            pointFields.classList.add("active");
+            storeFields.classList.remove("active");
+            storeSelect.selectedIndex = 0;
+        } else {
+            storeFields.classList.remove("active");
+            pointFields.classList.remove("active");
+        }
+    }
+ 
+    function updateSubmitButton() {
+        if (receiveOption.checked) {
+            submitOrderBtn.textContent = "Оформить заказ";
+        } else if (sbpOption.checked) {
+            submitOrderBtn.textContent = "Оплатить через СБП";
+        } else {
+            submitOrderBtn.textContent = "Оплатить заказ";
+        }
+    }
+ 
+    pickupOption.addEventListener("change", updateDeliveryFields);
+    courierOption.addEventListener("change", updateDeliveryFields);
+ 
+    storeOption.addEventListener("change", updatePickupFields);
+    pointOption.addEventListener("change", updatePickupFields);
+ 
+    sbpOption.addEventListener("change", updateSubmitButton);
+    cardOption.addEventListener("change", updateSubmitButton);
+    receiveOption.addEventListener("change", updateSubmitButton);
+ 
+    changeStoreBtn.addEventListener("click", function () {
+        storeSelect.selectedIndex = 0;
+        storeSelect.focus();
+    });
+ 
+    changePointBtn.addEventListener("click", function () {
+        pointSelect.selectedIndex = 0;
+        pointSelect.focus();
+    });
+ 
+    updateDeliveryFields();
+    updatePickupFields();
+    updateSubmitButton();
+</script>
+{% endblock %}

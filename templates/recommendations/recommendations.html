@@ -1,0 +1,240 @@
+{% extends "base.html" %}
+
+{% block title %}Рекомендации{% endblock %}
+
+{% block extra_css %}
+<style>
+    .title {
+        font-size: 32px;
+        margin-bottom: 10px;
+    }
+
+    .subtitle {
+        margin-bottom: 24px;
+        color: #555;
+        font-size: 16px;
+    }
+
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+        gap: 20px;
+    }
+
+    .card {
+        background: white;
+        border-radius: 18px;
+        padding: 14px;
+        box-shadow: 0 8px 18px rgba(0,0,0,0.06);
+        transition: 0.2s;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .card:hover {
+        transform: translateY(-3px);
+    }
+
+    .img-box {
+        width: 100%;
+        height: 280px;
+        background: #eee;
+        border-radius: 12px;
+        overflow: hidden;
+    }
+
+    .img-box img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .book-title {
+        margin-top: 12px;
+        font-size: 18px;
+        font-weight: bold;
+    }
+
+    .book-author {
+        margin-top: 6px;
+        color: #555;
+    }
+
+    .book-category {
+        margin-top: 8px;
+        display: inline-block;
+        background: #fce7f3;
+        color: #be123c;
+        border-radius: 999px;
+        padding: 6px 10px;
+        font-size: 12px;
+        font-weight: bold;
+        width: fit-content;
+    }
+
+    .book-price {
+        margin-top: 10px;
+        font-size: 20px;
+        font-weight: bold;
+        color: #e11d48;
+    }
+
+    .book-stock {
+        margin-top: 8px;
+        font-size: 13px;
+        padding: 6px 10px;
+        border-radius: 10px;
+        width: fit-content;
+    }
+
+    .in-stock {
+        background: #dcfce7;
+        color: #166534;
+    }
+
+    .out-stock {
+        background: #fee2e2;
+        color: #991b1b;
+        font-weight: bold;
+    }
+
+    .reason {
+        margin-top: 10px;
+        font-size: 14px;
+        color: #1d4ed8;
+        background: #eff6ff;
+        padding: 10px;
+        border-radius: 10px;
+    }
+
+    .book-actions {
+        display: flex;
+        gap: 10px;
+        margin-top: auto;
+        padding-top: 14px;
+    }
+
+    .details-btn,
+    .cart-btn {
+        flex: 1;
+        text-align: center;
+        padding: 10px 12px;
+        border-radius: 12px;
+        transition: 0.2s;
+        font-size: 14px;
+        border: none;
+        cursor: pointer;
+    }
+
+    .details-btn {
+        background: #1d4ed8;
+        color: white;
+    }
+
+    .details-btn:hover {
+        background: #1e40af;
+    }
+
+    .cart-btn {
+        background: #e11d48;
+        color: white;
+    }
+
+    .cart-btn:hover {
+        background: #be123c;
+    }
+
+    .cart-btn-disabled {
+        background: #9ca3af;
+        cursor: not-allowed;
+    }
+
+    .empty-box {
+        background: white;
+        border-radius: 18px;
+        padding: 30px;
+        box-shadow: 0 8px 18px rgba(0,0,0,0.06);
+    }
+
+    @media (max-width: 768px) {
+        .title {
+            font-size: 28px;
+        }
+
+        .book-actions {
+            flex-direction: column;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<h1 class="title">Рекомендованные книги</h1>
+<p class="subtitle">Подобрано на основе ваших прошлых заказов и интересов.</p>
+
+{% if recommendations %}
+    <div class="grid">
+        {% for item in recommendations %}
+            <div class="card">
+                <div class="img-box">
+                    {% if item.book.image %}
+                        <img src="{{ item.book.image.url }}" alt="{{ item.book.title }}">
+                    {% endif %}
+                </div>
+
+                <div class="book-title">{{ item.book.title }}</div>
+
+                <div class="book-author">
+                    {% if item.book.author.full_name %}
+                        {{ item.book.author.full_name }}
+                    {% else %}
+                        {{ item.book.author }}
+                    {% endif %}
+                </div>
+
+                <div class="book-category">{{ item.book.category.name }}</div>
+
+                <div class="book-price">{{ item.book.price }} ₽</div>
+
+                {% if item.book.stock > 0 %}
+                    <div class="book-stock in-stock">
+                        В наличии: {{ item.book.stock }} шт.
+                    </div>
+                {% else %}
+                    <div class="book-stock out-stock">
+                        Нет в наличии
+                    </div>
+                {% endif %}
+
+                <div class="reason">Почему рекомендовано: {{ item.reason }}</div>
+
+                <div class="book-actions">
+                    <a href="{% url 'book_detail' item.book.id %}" class="details-btn">Подробнее</a>
+
+                    {% if item.book.stock > 0 %}
+                        <form method="post" action="{% url 'add_to_cart' item.book.id %}" style="flex: 1;">
+                            {% csrf_token %}
+                            <input type="hidden" name="next" value="{{ request.path }}">
+                            <button type="submit" class="cart-btn" style="width: 100%;">В корзину</button>
+                        </form>
+                    {% else %}
+                        <button class="cart-btn cart-btn-disabled" style="flex: 1; width: 100%;" disabled>
+                            Нет
+                        </button>
+                    {% endif %}
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="empty-box">
+        {% if not user_books %}
+            <h3>Пока недостаточно данных для рекомендаций</h3>
+            <p>Чтобы система могла рекомендовать книги, сначала оформите хотя бы один заказ.</p>
+        {% else %}
+            <h3>Рекомендации пока не найдены</h3>
+            <p>Система не нашла подходящие книги, которых ещё нет в ваших покупках.</p>
+        {% endif %}
+    </div>
+{% endif %}
+{% endblock %}

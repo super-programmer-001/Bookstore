@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+ 
+{% block title %}Резервное копирование{% endblock %}
+ 
+{% block extra_css %}
+<style>
+    .title {
+        font-size: 32px;
+        margin-bottom: 24px;
+    }
+ 
+    .box {
+        background: white;
+        border-radius: 18px;
+        padding: 24px;
+        box-shadow: 0 8px 18px rgba(0,0,0,0.06);
+        margin-bottom: 24px;
+    }
+ 
+    .backup-btn {
+        border: none;
+        background: #16a34a;
+        color: white;
+        padding: 14px 20px;
+        border-radius: 14px;
+        font-size: 15px;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+ 
+    .backup-btn:hover {
+        background: #15803d;
+        transform: translateY(-1px);
+    }
+ 
+    .message {
+        background: #dcfce7;
+        color: #166534;
+        padding: 12px 14px;
+        border-radius: 12px;
+        margin-bottom: 18px;
+    }
+ 
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+ 
+    th, td {
+        padding: 12px;
+        border-bottom: 1px solid #ececec;
+        text-align: left;
+        font-size: 14px;
+    }
+ 
+    th {
+        background: #f8fafc;
+        color: #555;
+    }
+ 
+    .download-btn {
+        background: #1d4ed8;
+        color: white;
+        padding: 9px 12px;
+        border-radius: 10px;
+        display: inline-block;
+    }
+</style>
+{% endblock %}
+ 
+{% block content %}
+<h1 class="title">Резервное копирование</h1>
+ 
+{% if messages %}
+    {% for message in messages %}
+        <div class="message">{{ message }}</div>
+    {% endfor %}
+{% endif %}
+ 
+<div class="box">
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="backup-btn">Создать резервную копию</button>
+    </form>
+</div>
+ 
+<div class="box">
+    <h2>Созданные копии</h2>
+ 
+    <table>
+        <thead>
+            <tr>
+                <th>Файл</th>
+                <th>Размер, КБ</th>
+                <th>Дата создания</th>
+                <th>Скачать</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for backup in backups %}
+                <tr>
+                    <td>{{ backup.name }}</td>
+                    <td>{{ backup.size }}</td>
+                    <td>{{ backup.created|date:"d.m.Y H:i" }}</td>
+                    <td>
+                        <a href="{% url 'download_backup' backup.name %}" class="download-btn">
+                            Скачать
+                        </a>
+                    </td>
+                </tr>
+            {% empty %}
+                <tr>
+                    <td colspan="4">Резервных копий пока нет.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

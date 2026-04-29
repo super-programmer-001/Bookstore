@@ -1,0 +1,713 @@
+{% extends "base.html" %}
+ 
+{% block title %}Корзина{% endblock %}
+ 
+{% block extra_css %}
+<style>
+    .page-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        margin-bottom: 24px;
+    }
+ 
+    .title {
+        font-size: 32px;
+        margin: 0;
+    }
+ 
+    .clear-cart-form {
+        margin: 0;
+    }
+ 
+    .clear-cart-btn {
+        border: none;
+        background: #111827;
+        color: white;
+        padding: 12px 18px;
+        border-radius: 12px;
+        font-size: 14px;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+ 
+    .clear-cart-btn:hover {
+        background: #1f2937;
+        transform: translateY(-1px);
+    }
+ 
+    .cart-layout {
+        display: grid;
+        grid-template-columns: 1fr 340px;
+        gap: 24px;
+        align-items: start;
+    }
+ 
+    .cart-list,
+    .summary-box {
+        background: white;
+        border-radius: 18px;
+        box-shadow: 0 8px 18px rgba(0, 0, 0, 0.06);
+    }
+ 
+    .cart-list {
+        padding: 20px;
+    }
+ 
+    .cart-actions {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 18px;
+    }
+ 
+    .select-all-btn,
+    .delete-selected-btn {
+        border: none;
+        border-radius: 12px;
+        padding: 10px 14px;
+        font-size: 14px;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+ 
+    .select-all-btn {
+        background: #e5e7eb;
+        color: #111827;
+    }
+ 
+    .select-all-btn:hover {
+        background: #d1d5db;
+    }
+ 
+    .delete-selected-btn {
+        background: #fee2e2;
+        color: #991b1b;
+    }
+ 
+    .delete-selected-btn:hover {
+        background: #fecaca;
+    }
+ 
+    .cart-item {
+        display: grid;
+        grid-template-columns: auto 120px 1fr auto;
+        gap: 18px;
+        padding: 18px 0;
+        border-bottom: 1px solid #ececec;
+        align-items: center;
+        transition: 0.25s;
+    }
+ 
+    .cart-item:last-child {
+        border-bottom: none;
+    }
+ 
+    .cart-item:hover {
+        transform: translateY(-2px);
+    }
+ 
+    .check-wrap {
+        display: flex;
+        align-items: flex-start;
+        padding-top: 8px;
+    }
+ 
+    .item-checkbox {
+        display: none;
+    }
+ 
+    .checkbox-label {
+        width: 24px;
+        height: 24px;
+        border: 2px solid #cbd5e1;
+        border-radius: 8px;
+        cursor: pointer;
+        position: relative;
+        transition: 0.2s;
+        background: white;
+    }
+ 
+    .checkbox-label:hover {
+        border-color: #e11d48;
+    }
+ 
+    .item-checkbox:checked + .checkbox-label {
+        background: #e11d48;
+        border-color: #e11d48;
+        transform: scale(1.05);
+    }
+ 
+    .item-checkbox:checked + .checkbox-label::after {
+        content: "✓";
+        color: white;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -54%);
+        font-size: 14px;
+        font-weight: bold;
+    }
+ 
+    .item-image {
+        width: 120px;
+        height: 150px;
+        border-radius: 12px;
+        overflow: hidden;
+        background: #f3f4f6;
+        flex-shrink: 0;
+    }
+ 
+    .item-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transition: 0.3s;
+    }
+ 
+    .item-image img:hover {
+        transform: scale(1.04);
+    }
+ 
+    .no-image {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #888;
+        font-size: 14px;
+    }
+ 
+    .item-title {
+        font-size: 20px;
+        font-weight: bold;
+        margin-bottom: 8px;
+    }
+ 
+    .item-author {
+        color: #555;
+        margin-bottom: 8px;
+    }
+ 
+    .item-category {
+        display: inline-block;
+        padding: 8px 14px;
+        background: #fce7f3;
+        color: #be123c;
+        border-radius: 999px;
+        font-size: 13px;
+        font-weight: bold;
+        margin-bottom: 10px;
+    }
+ 
+    .item-price {
+        color: #e11d48;
+        font-size: 22px;
+        font-weight: bold;
+        margin-bottom: 10px;
+    }
+ 
+    .item-controls {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 10px;
+        flex-wrap: wrap;
+    }
+ 
+    .control-btn,
+    .remove-btn {
+        border: none;
+        border-radius: 10px;
+        padding: 8px 12px;
+        cursor: pointer;
+        font-size: 14px;
+        transition: 0.2s;
+    }
+ 
+    .control-btn {
+        background: #e5e7eb;
+    }
+ 
+    .control-btn:hover {
+        background: #d1d5db;
+    }
+ 
+    .remove-btn {
+        background: #fee2e2;
+        color: #991b1b;
+    }
+ 
+    .remove-btn:hover {
+        background: #fecaca;
+    }
+ 
+    .quantity-badge {
+        min-width: 34px;
+        text-align: center;
+        font-weight: bold;
+        font-size: 15px;
+    }
+ 
+    .item-extra {
+        margin-top: 10px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+    }
+ 
+    .item-stock,
+    .item-unit-price {
+        font-size: 14px;
+    }
+ 
+    .item-stock {
+        color: #166534;
+    }
+ 
+    .item-unit-price {
+        color: #4b5563;
+    }
+ 
+    .item-total {
+        font-size: 20px;
+        font-weight: bold;
+        color: #111827;
+        white-space: nowrap;
+    }
+ 
+    .summary-box {
+        padding: 22px;
+        position: sticky;
+        top: 90px;
+    }
+ 
+    .summary-title {
+        font-size: 22px;
+        margin-bottom: 18px;
+    }
+ 
+    .summary-row {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 14px;
+        font-size: 15px;
+    }
+ 
+    .old-total {
+        font-size: 18px;
+        color: #9ca3af;
+        text-decoration: line-through;
+        margin-top: 10px;
+    }
+ 
+    .summary-total {
+        font-size: 26px;
+        font-weight: bold;
+        color: #e11d48;
+        margin-top: 18px;
+        margin-bottom: 20px;
+    }
+ 
+    .discount-box {
+        margin-top: 12px;
+        padding: 12px 14px;
+        background: #fce7f3;
+        color: #be123c;
+        border-radius: 12px;
+        font-size: 14px;
+        font-weight: bold;
+    }
+ 
+    .promo-title {
+        font-size: 16px;
+        font-weight: bold;
+        margin-top: 18px;
+        margin-bottom: 10px;
+    }
+ 
+    .promo-message {
+        padding: 10px 12px;
+        border-radius: 12px;
+        margin-bottom: 10px;
+        font-size: 14px;
+        opacity: 0;
+        transform: translateY(-10px);
+        animation: messageShow 0.35s forwards;
+    }
+ 
+    .promo-message.success {
+        background: #dcfce7;
+        color: #166534;
+    }
+ 
+    .promo-message.error {
+        background: #fee2e2;
+        color: #991b1b;
+    }
+ 
+    .promo-message.hide {
+        animation: messageHide 0.35s forwards;
+    }
+ 
+    .promo-form {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+ 
+    .promo-input {
+        width: 100%;
+        padding: 12px 14px;
+        border: 1px solid #d1d5db;
+        border-radius: 12px;
+        font-size: 14px;
+        outline: none;
+    }
+ 
+    .promo-input:focus {
+        border-color: #7c3aed;
+    }
+ 
+    .promo-btn {
+        width: 100%;
+        border: none;
+        background: #111827;
+        color: white;
+        padding: 12px;
+        border-radius: 12px;
+        font-size: 14px;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+ 
+    .promo-btn:hover {
+        background: #1f2937;
+    }
+ 
+    .applied-promo-box {
+        background: #f8fafc;
+        border-radius: 12px;
+        padding: 12px 14px;
+        margin-top: 6px;
+    }
+ 
+    .cancel-promo-btn {
+        width: 100%;
+        border: none;
+        background: #fee2e2;
+        color: #991b1b;
+        padding: 12px;
+        border-radius: 12px;
+        font-size: 14px;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+ 
+    .cancel-promo-btn:hover {
+        background: #fecaca;
+    }
+ 
+    .order-btn {
+        width: 100%;
+        border: none;
+        background: #1d4ed8;
+        color: white;
+        padding: 14px;
+        border-radius: 14px;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.2s;
+        margin-top: 16px;
+        display: block;
+        text-align: center;
+    }
+ 
+    .order-btn:hover {
+        background: #1e40af;
+        transform: translateY(-1px);
+    }
+ 
+    .summary-note {
+        margin-top: 14px;
+        font-size: 13px;
+        color: #666;
+        line-height: 1.5;
+    }
+ 
+    .empty-box {
+        background: white;
+        border-radius: 18px;
+        padding: 40px;
+        text-align: center;
+        box-shadow: 0 8px 18px rgba(0, 0, 0, 0.06);
+    }
+ 
+    .go-catalog-btn {
+        display: inline-block;
+        margin-top: 16px;
+        background: #1d4ed8;
+        color: white;
+        padding: 12px 18px;
+        border-radius: 12px;
+        transition: 0.2s;
+    }
+ 
+    .go-catalog-btn:hover {
+        background: #1e40af;
+    }
+ 
+    @keyframes messageShow {
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+ 
+    @keyframes messageHide {
+        to {
+            opacity: 0;
+            transform: translateY(-10px);
+        }
+    }
+ 
+    @media (max-width: 900px) {
+        .cart-layout {
+            grid-template-columns: 1fr;
+        }
+ 
+        .summary-box {
+            position: static;
+        }
+ 
+        .cart-item {
+            grid-template-columns: 1fr;
+        }
+ 
+        .item-total {
+            margin-top: 10px;
+        }
+ 
+        .check-wrap {
+            padding-top: 0;
+        }
+    }
+ 
+    @media (max-width: 768px) {
+        .page-top {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+ 
+        .title {
+            font-size: 28px;
+        }
+    }
+</style>
+{% endblock %}
+ 
+{% block content %}
+<div class="page-top">
+    <h1 class="title">Корзина</h1>
+ 
+    {% if cart_items %}
+        <form method="post" action="{% url 'clear_cart' %}" class="clear-cart-form">
+            {% csrf_token %}
+            <button type="submit" class="clear-cart-btn">Очистить корзину</button>
+        </form>
+    {% endif %}
+</div>
+ 
+{% if cart_items %}
+    <div class="cart-layout">
+        <div class="cart-list">
+            <form method="post" action="{% url 'remove_selected_from_cart' %}" id="selectedItemsForm">
+                {% csrf_token %}
+ 
+                <div class="cart-actions">
+                    <button type="button" class="select-all-btn" id="selectAllBtn">Выбрать все товары</button>
+                    <button type="submit" class="delete-selected-btn">Удалить выбранное</button>
+                </div>
+ 
+                {% for item in cart_items %}
+                    <div class="cart-item">
+                        <div class="check-wrap">
+                            <input
+                                type="checkbox"
+                                name="selected_items"
+                                value="{{ item.book.id }}"
+                                class="item-checkbox"
+                                id="item_{{ item.book.id }}"
+                            >
+                            <label for="item_{{ item.book.id }}" class="checkbox-label"></label>
+                        </div>
+ 
+                        <div class="item-image">
+                            {% if item.book.image %}
+                                <img src="{{ item.book.image.url }}" alt="{{ item.book.title }}">
+                            {% else %}
+                                <div class="no-image">Нет изображения</div>
+                            {% endif %}
+                        </div>
+ 
+                        <div>
+                            <div class="item-title">
+                                <a href="{% url 'book_detail' item.book.id %}">{{ item.book.title }}</a>
+                            </div>
+ 
+                            <div class="item-author">
+                                {% if item.book.author.full_name %}
+                                    {{ item.book.author.full_name }}
+                                {% else %}
+                                    {{ item.book.author }}
+                                {% endif %}
+                            </div>
+ 
+                            <div class="item-category">{{ item.book.category.name }}</div>
+ 
+                            <div class="item-price">{{ item.book.price }} ₽</div>
+ 
+                            <div class="item-controls">
+                                <a href="{% url 'decrease_cart_item' item.book.id %}" class="control-btn">−</a>
+                                <span class="quantity-badge">{{ item.quantity }}</span>
+                                <a href="{% url 'increase_cart_item' item.book.id %}" class="control-btn">+</a>
+                                <a href="{% url 'remove_from_cart' item.book.id %}" class="remove-btn">Удалить</a>
+                            </div>
+ 
+                            <div class="item-extra">
+                                {% if item.book.stock > 0 %}
+                                    <div class="item-stock">В наличии: {{ item.book.stock }} шт.</div>
+                                {% else %}
+                                    <div class="item-stock" style="color:#991b1b;">Нет в наличии</div>
+                                {% endif %}
+                                <div class="item-unit-price">Цена за 1 шт.: {{ item.book.price }} ₽</div>
+                            </div>
+                        </div>
+ 
+                        <div class="item-total">
+                            {{ item.item_total }} ₽
+                        </div>
+                    </div>
+                {% endfor %}
+            </form>
+        </div>
+ 
+        <div class="summary-box">
+            <div class="summary-title">Ваш заказ</div>
+ 
+            <div class="summary-row">
+                <span>Товаров</span>
+                <span>{{ total_quantity }}</span>
+            </div>
+ 
+            {% if applied_promo %}
+                <div class="old-total">{{ total_price }} ₽</div>
+                <div class="summary-total">{{ final_total_price }} ₽</div>
+ 
+                <div class="discount-box">
+                    Скидка: {{ discount_amount }} ₽
+                </div>
+            {% else %}
+                <div class="summary-total">{{ total_price }} ₽</div>
+            {% endif %}
+ 
+            <div class="promo-title">Промокод</div>
+ 
+            {% if messages %}
+                {% for message in messages %}
+                    {% if "promo" in message.tags %}
+                        <div class="promo-message {% if 'success' in message.tags %}success{% elif 'error' in message.tags %}error{% endif %}">
+                            {{ message }}
+                        </div>
+                    {% endif %}
+                {% endfor %}
+            {% endif %}
+ 
+            {% if applied_promo %}
+                <div class="applied-promo-box">
+                    <form method="post" action="{% url 'remove_cart_promo_code' %}">
+                        {% csrf_token %}
+                        <button type="submit" class="cancel-promo-btn">Отменить промокод</button>
+                    </form>
+                </div>
+            {% else %}
+                <form method="post" action="{% url 'apply_cart_promo_code' %}" class="promo-form">
+                    {% csrf_token %}
+                    <input
+                        type="text"
+                        name="promo_code"
+                        class="promo-input"
+                        placeholder="Введите промокод"
+                    >
+                    <button type="submit" class="promo-btn">Применить</button>
+                </form>
+            {% endif %}
+ 
+            <a href="{% url 'checkout' %}" class="order-btn">Оформить заказ</a>
+ 
+            <div class="summary-note">
+                Промокод применяется отдельно для каждого пользователя.
+            </div>
+        </div>
+    </div>
+{% else %}
+    <div class="empty-box">
+        <h3>Корзина пуста</h3>
+        <p>Добавьте книги в корзину, чтобы они появились здесь.</p>
+        <a href="{% url 'home' %}" class="go-catalog-btn">Перейти в каталог</a>
+    </div>
+{% endif %}
+{% endblock %}
+ 
+{% block extra_js %}
+<script>
+    const selectAllBtn = document.getElementById("selectAllBtn");
+    const itemCheckboxes = document.querySelectorAll(".item-checkbox");
+    const promoMessages = document.querySelectorAll(".promo-message");
+ 
+    if (selectAllBtn) {
+        selectAllBtn.addEventListener("click", function () {
+            const allChecked = Array.from(itemCheckboxes).every(item => item.checked);
+ 
+            itemCheckboxes.forEach(item => {
+                item.checked = !allChecked;
+            });
+ 
+            if (allChecked) {
+                selectAllBtn.textContent = "Выбрать все товары";
+            } else {
+                selectAllBtn.textContent = "Снять выбор";
+            }
+        });
+    }
+ 
+    itemCheckboxes.forEach(item => {
+        item.addEventListener("change", function () {
+            const allChecked = Array.from(itemCheckboxes).every(checkbox => checkbox.checked);
+ 
+            if (selectAllBtn) {
+                if (allChecked) {
+                    selectAllBtn.textContent = "Снять выбор";
+                } else {
+                    selectAllBtn.textContent = "Выбрать все товары";
+                }
+            }
+        });
+    });
+ 
+    promoMessages.forEach((msg, i) => {
+        setTimeout(() => {
+            msg.classList.add("hide");
+ 
+            setTimeout(() => {
+                msg.remove();
+            }, 350);
+        }, 3000 + i * 200);
+    });
+</script>
+{% endblock %}

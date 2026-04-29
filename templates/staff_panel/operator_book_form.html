@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+ 
+{% block title %}{{ title }}{% endblock %}
+ 
+{% block extra_css %}
+<style>
+    .form-box {
+        max-width: 750px;
+        background: white;
+        border-radius: 18px;
+        padding: 26px;
+        box-shadow: 0 8px 18px rgba(0,0,0,0.06);
+    }
+ 
+    .title {
+        font-size: 30px;
+        margin-bottom: 22px;
+    }
+ 
+    .form-group {
+        margin-bottom: 16px;
+    }
+ 
+    label {
+        display: block;
+        margin-bottom: 7px;
+        font-weight: bold;
+        font-size: 14px;
+    }
+ 
+    input,
+    select,
+    textarea {
+        width: 100%;
+        padding: 12px 14px;
+        border: 1px solid #d1d5db;
+        border-radius: 12px;
+        font-size: 14px;
+    }
+ 
+    .errorlist {
+        color: #991b1b;
+        list-style: none;
+        padding: 0;
+        margin: 6px 0 0;
+        font-size: 13px;
+    }
+ 
+    .buttons {
+        display: flex;
+        gap: 12px;
+        margin-top: 20px;
+    }
+ 
+    .save-btn {
+        border: none;
+        background: #1d4ed8;
+        color: white;
+        padding: 12px 18px;
+        border-radius: 12px;
+        cursor: pointer;
+    }
+ 
+    .back-btn {
+        background: #e5e7eb;
+        padding: 12px 18px;
+        border-radius: 12px;
+    }
+</style>
+{% endblock %}
+ 
+{% block content %}
+<h1 class="title">{{ title }}</h1>
+ 
+<div class="form-box">
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+ 
+        {% for field in form %}
+            <div class="form-group">
+                <label>{{ field.label }}</label>
+                {{ field }}
+                {{ field.errors }}
+            </div>
+        {% endfor %}
+ 
+        <div class="buttons">
+            <button type="submit" class="save-btn">Сохранить</button>
+            <a href="{% url 'operator_panel' %}" class="back-btn">Назад</a>
+        </div>
+    </form>
+</div>
+{% endblock %}
