@@ -93,14 +93,24 @@ WSGI_APPLICATION = 'app.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/6.0/ref/settings/#databases
 
+# DATABASES = {
+#     "default": {
+#         "ENGINE": "django.db.backends.postgresql",
+#         "NAME": os.environ.get("DB_NAME", "bookstore_db"),
+#         "USER": os.environ.get("DB_USER", "bookstore_user"),
+#         "PASSWORD": os.environ.get("DB_PASSWORD", "bookstore_password"),
+#         "HOST": os.environ.get("DB_HOST", "localhost"),
+#         "PORT": os.environ.get("DB_PORT", "5432"),
+#     }
+# }
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.postgresql",
-        "NAME": os.environ.get("DB_NAME", "bookstore_db"),
-        "USER": os.environ.get("DB_USER", "bookstore_user"),
-        "PASSWORD": os.environ.get("DB_PASSWORD", "bookstore_password"),
-        "HOST": os.environ.get("DB_HOST", "localhost"),
-        "PORT": os.environ.get("DB_PORT", "5432"),
+        "NAME": "bookstore",
+        "USER": "bookstore_user",
+        "PASSWORD": "1",
+        "HOST": "localhost",
+        "PORT": "5432",
     }
 }
 
