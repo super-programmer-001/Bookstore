@@ -306,22 +306,26 @@ def checkout_view(request):
                 status="new",
                 total_amount=final_total_amount,
                 delivery_method=delivery_method,
-                pickup_type=pickup_type if delivery_method == "pickup" else None,
-                pickup_location=pickup_location if delivery_method == "pickup" else None,
-                street_house=street_house if delivery_method == "courier" else None,
-                apartment=apartment if delivery_method == "courier" else None,
-                courier_comment=courier_comment if delivery_method == "courier" else None,
+
+                pickup_type=pickup_type if delivery_method == "pickup" else "",
+                pickup_location=pickup_location if delivery_method == "pickup" else "",
+
+                street_house=street_house if delivery_method == "courier" else "",
+                apartment=apartment if delivery_method == "courier" else "",
+                courier_comment=courier_comment if delivery_method == "courier" else "",
+
                 payment_method=payment_method,
                 full_name=full_name,
                 email=email,
                 phone=phone,
+
                 total_quantity=total_quantity,
                 discount_amount=discount_amount,
-                promo_code=applied_promo.promo_code.code if applied_promo else None,
+                promo_code=applied_promo.promo_code.code if applied_promo else "",
+
                 is_paid=is_paid,
                 paid_at=paid_at,
             )
-
             for item in items:
                 OrderItem.objects.create(
                     order=order,

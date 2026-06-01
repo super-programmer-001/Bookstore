@@ -1,0 +1,299 @@
+{% extends "admin/base_site.html" %}
+
+{% block extrastyle %}
+{{ block.super }}
+
+<style>
+    .block-page {
+        max-width: 1200px;
+    }
+
+    .block-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        margin-bottom: 20px;
+    }
+
+    .block-header h1 {
+        margin: 0;
+        font-size: 28px;
+        font-weight: 700;
+        color: var(--body-fg);
+    }
+
+    .back-link {
+        display: inline-block;
+        padding: 8px 14px;
+        border-radius: 8px;
+        background: var(--button-bg);
+        color: var(--button-fg) !important;
+        text-decoration: none;
+    }
+
+    .block-search {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 20px;
+        padding: 16px;
+        border-radius: 14px;
+        background: var(--darkened-bg);
+        border: 1px solid var(--hairline-color);
+    }
+
+    .block-search input {
+        flex: 1;
+        min-width: 240px;
+        padding: 9px 12px;
+        border-radius: 8px;
+        border: 1px solid var(--hairline-color);
+        background: var(--body-bg);
+        color: var(--body-fg);
+    }
+
+    .block-search button,
+    .block-search a {
+        padding: 9px 14px;
+        border-radius: 8px;
+        border: none;
+        text-decoration: none;
+        cursor: pointer;
+        font-size: 13px;
+    }
+
+    .block-search button {
+        background: var(--button-bg);
+        color: var(--button-fg);
+    }
+
+    .block-search a {
+        background: var(--body-bg);
+        color: var(--link-fg);
+        border: 1px solid var(--hairline-color);
+    }
+
+    .users-table-wrapper {
+        background: var(--darkened-bg);
+        border: 1px solid var(--hairline-color);
+        border-radius: 14px;
+        overflow: hidden;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    }
+
+    .users-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .users-table th,
+    .users-table td {
+        padding: 12px 14px;
+        border-bottom: 1px solid var(--hairline-color);
+        text-align: left;
+        vertical-align: middle;
+        font-size: 13px;
+        line-height: 1.45;
+    }
+
+    .users-table th {
+        color: var(--body-quiet-color);
+        font-weight: 700;
+        background: var(--body-bg);
+        white-space: nowrap;
+    }
+
+    .users-table tr:last-child td {
+        border-bottom: none;
+    }
+
+    .status-active,
+    .status-blocked {
+        display: inline-block;
+        padding: 5px 10px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .status-active {
+        background: rgba(46, 125, 50, 0.2);
+        color: #81c784;
+    }
+
+    .status-blocked {
+        background: rgba(198, 40, 40, 0.2);
+        color: #ef9a9a;
+    }
+
+    .block-button,
+    .unblock-button {
+        padding: 7px 12px;
+        border-radius: 8px;
+        border: none;
+        cursor: pointer;
+        font-size: 13px;
+        color: #fff;
+    }
+
+    .block-button {
+        background: #ba2121;
+    }
+
+    .block-button:hover {
+        background: #a41515;
+    }
+
+    .unblock-button {
+        background: #2e7d32;
+    }
+
+    .unblock-button:hover {
+        background: #256628;
+    }
+
+    .disabled-text {
+        color: var(--body-quiet-color);
+        font-size: 12px;
+    }
+
+    .empty-message {
+        padding: 20px;
+        background: var(--darkened-bg);
+        border: 1px solid var(--hairline-color);
+        border-radius: 14px;
+    }
+
+    @media (max-width: 900px) {
+        .block-search {
+            display: block;
+        }
+
+        .block-search input {
+            width: 100%;
+            box-sizing: border-box;
+            margin-bottom: 10px;
+        }
+
+        .users-table-wrapper {
+            overflow-x: auto;
+        }
+
+        .users-table {
+            min-width: 900px;
+        }
+    }
+</style>
+{% endblock %}
+
+
+{% block content %}
+<div class="block-page">
+
+    <div class="block-header">
+        <h1>Блокировка пользователей</h1>
+
+        <a href="{% url 'admin:index' %}" class="back-link">
+            Назад в админку
+        </a>
+    </div>
+
+    <form method="get" class="block-search">
+        <input
+            type="text"
+            name="q"
+            value="{{ search_query }}"
+            placeholder="Поиск по ФИО, email, username или роли"
+        >
+
+        <button type="submit">
+            Найти
+        </button>
+
+        {% if search_query %}
+            <a href="{% url 'admin:user_block_panel' %}">
+                Сбросить
+            </a>
+        {% endif %}
+    </form>
+
+    {% if users %}
+        <div class="users-table-wrapper">
+            <table class="users-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Пользователь</th>
+                        <th>Email</th>
+                        <th>Username</th>
+                        <th>Роль</th>
+                        <th>Статус</th>
+                        <th>Действие</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for user_obj in users %}
+                        <tr>
+                            <td>{{ user_obj.id }}</td>
+
+                            <td>{{ user_obj.full_name }}</td>
+
+                            <td>{{ user_obj.email }}</td>
+
+                            <td>{{ user_obj.username }}</td>
+
+                            <td>
+                                {% if user_obj.role %}
+                                    {{ user_obj.role.name }}
+                                {% else %}
+                                    —
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                {% if user_obj.is_active %}
+                                    <span class="status-active">Активен</span>
+                                {% else %}
+                                    <span class="status-blocked">Заблокирован</span>
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                {% if user_obj == request.user %}
+                                    <span class="disabled-text">Нельзя заблокировать себя</span>
+                                {% elif user_obj.is_superuser %}
+                                    <span class="disabled-text">Суперпользователь</span>
+                                {% elif user_obj.is_active %}
+                                    <form method="post" onsubmit="return confirm('Заблокировать пользователя {{ user_obj }}?');">
+                                        {% csrf_token %}
+                                        <input type="hidden" name="user_id" value="{{ user_obj.id }}">
+                                        <input type="hidden" name="action" value="block">
+                                        <button type="submit" class="block-button">
+                                            Заблокировать
+                                        </button>
+                                    </form>
+                                {% else %}
+                                    <form method="post" onsubmit="return confirm('Разблокировать пользователя {{ user_obj }}?');">
+                                        {% csrf_token %}
+                                        <input type="hidden" name="user_id" value="{{ user_obj.id }}">
+                                        <input type="hidden" name="action" value="unblock">
+                                        <button type="submit" class="unblock-button">
+                                            Разблокировать
+                                        </button>
+                                    </form>
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="empty-message">
+            Пользователи не найдены.
+        </div>
+    {% endif %}
+
+</div>
+{% endblock %}

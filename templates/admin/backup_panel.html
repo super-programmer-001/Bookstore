@@ -1,0 +1,236 @@
+{% extends "admin/base_site.html" %}
+
+{% block extrastyle %}
+{{ block.super }}
+
+<style>
+    .backup-page {
+        max-width: 1100px;
+    }
+
+    .backup-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        margin-bottom: 24px;
+    }
+
+    .backup-header h1 {
+        margin: 0;
+        font-size: 28px;
+        font-weight: 700;
+        color: var(--body-fg);
+    }
+
+    .backup-actions {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+    }
+
+    .backup-create-button,
+    .backup-back-link {
+        display: inline-block;
+        padding: 9px 14px;
+        border-radius: 8px;
+        border: none;
+        cursor: pointer;
+        text-decoration: none;
+        font-size: 13px;
+    }
+
+    .backup-create-button {
+        background: var(--button-bg);
+        color: var(--button-fg);
+    }
+
+    .backup-back-link {
+        background: var(--darkened-bg);
+        color: var(--link-fg) !important;
+        border: 1px solid var(--hairline-color);
+    }
+
+    .backup-table-wrapper {
+        background: var(--darkened-bg);
+        border: 1px solid var(--hairline-color);
+        border-radius: 14px;
+        overflow: hidden;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    }
+
+    .backup-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .backup-table th,
+    .backup-table td {
+        padding: 13px 14px;
+        border-bottom: 1px solid var(--hairline-color);
+        text-align: left;
+        vertical-align: middle;
+        font-size: 13px;
+    }
+
+    .backup-table th {
+        color: var(--body-quiet-color);
+        font-weight: 700;
+        background: var(--body-bg);
+        white-space: nowrap;
+    }
+
+    .backup-table tr:last-child td {
+        border-bottom: none;
+    }
+
+    .backup-row-actions {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+
+    .restore-button,
+    .delete-button {
+        padding: 7px 12px;
+        border-radius: 8px;
+        border: none;
+        cursor: pointer;
+        color: #fff;
+        font-size: 13px;
+    }
+
+    .restore-button {
+        background: #ba8b00;
+    }
+
+    .restore-button:hover {
+        background: #9f7600;
+    }
+
+    .delete-button {
+        background: #ba2121;
+    }
+
+    .delete-button:hover {
+        background: #a41515;
+    }
+
+    .warning-box {
+        margin-bottom: 20px;
+        padding: 14px 16px;
+        border-radius: 12px;
+        border: 1px solid #ba8b00;
+        background: rgba(186, 139, 0, 0.12);
+        color: var(--body-fg);
+        line-height: 1.5;
+    }
+
+    .empty-message {
+        padding: 20px;
+        background: var(--darkened-bg);
+        border: 1px solid var(--hairline-color);
+        border-radius: 14px;
+    }
+
+    @media (max-width: 800px) {
+        .backup-header {
+            display: block;
+        }
+
+        .backup-actions {
+            margin-top: 16px;
+        }
+
+        .backup-table-wrapper {
+            overflow-x: auto;
+        }
+
+        .backup-table {
+            min-width: 820px;
+        }
+    }
+</style>
+{% endblock %}
+
+
+{% block content %}
+<div class="backup-page">
+
+    <div class="backup-header">
+        <h1>Резервные копии</h1>
+
+        <div class="backup-actions">
+            <form method="post">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="create">
+                <button type="submit" class="backup-create-button">
+                    Создать резервную копию
+                </button>
+            </form>
+
+            <a href="{% url 'admin:index' %}" class="backup-back-link">
+                Назад в админку
+            </a>
+        </div>
+    </div>
+
+    <div class="warning-box">
+        <strong>Важно:</strong> восстановление заменит текущие данные базы данными из выбранной резервной копии.
+        Перед восстановлением автоматически создаётся дополнительная копия текущего состояния базы.
+        Удаление резервной копии необратимо.
+    </div>
+
+    {% if backups %}
+        <div class="backup-table-wrapper">
+            <table class="backup-table">
+                <thead>
+                    <tr>
+                        <th>Файл</th>
+                        <th>Размер, KB</th>
+                        <th>Дата создания</th>
+                        <th>Действия</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for backup in backups %}
+                        <tr>
+                            <td>{{ backup.name }}</td>
+                            <td>{{ backup.size }}</td>
+                            <td>{{ backup.created|date:"d.m.Y H:i:s" }}</td>
+                            <td>
+                                <div class="backup-row-actions">
+                                    <form method="post" onsubmit="return confirm('Вы уверены, что хотите восстановить базу из файла {{ backup.name }}? Текущие данные будут заменены.');">
+                                        {% csrf_token %}
+                                        <input type="hidden" name="action" value="restore">
+                                        <input type="hidden" name="filename" value="{{ backup.name }}">
+                                        <button type="submit" class="restore-button">
+                                            Восстановить
+                                        </button>
+                                    </form>
+
+                                    <form method="post" onsubmit="return confirm('Удалить резервную копию {{ backup.name }}? Это действие нельзя отменить.');">
+                                        {% csrf_token %}
+                                        <input type="hidden" name="action" value="delete">
+                                        <input type="hidden" name="filename" value="{{ backup.name }}">
+                                        <button type="submit" class="delete-button">
+                                            Удалить
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="empty-message">
+            Резервных копий пока нет.
+        </div>
+    {% endif %}
+
+</div>
+{% endblock %}

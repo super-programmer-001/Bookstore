@@ -4,7 +4,7 @@ from .models import Category, Book, PromoCode, PromoCodeUsage, Author, Review
 admin.site.register(Category)
 admin.site.register(Book)
 admin.site.register(PromoCode)
-admin.site.register(PromoCodeUsage)
+# admin.site.register(PromoCodeUsage)
 admin.site.register(Author)
 
 

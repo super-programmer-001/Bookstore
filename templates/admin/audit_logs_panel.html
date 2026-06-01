@@ -1,0 +1,239 @@
+{% extends "admin/base_site.html" %}
+
+{% block extrastyle %}
+{{ block.super }}
+
+<style>
+    .audit-page {
+        max-width: 1200px;
+    }
+
+    .audit-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        margin-bottom: 20px;
+    }
+
+    .audit-header h1 {
+        margin: 0;
+        font-size: 28px;
+        font-weight: 700;
+        color: var(--body-fg);
+    }
+
+    .audit-back-link {
+        display: inline-block;
+        padding: 8px 14px;
+        border-radius: 8px;
+        background: var(--button-bg);
+        color: var(--button-fg) !important;
+        text-decoration: none;
+    }
+
+    .audit-search {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 20px;
+        padding: 16px;
+        border-radius: 14px;
+        background: var(--darkened-bg);
+        border: 1px solid var(--hairline-color);
+    }
+
+    .audit-search input {
+        flex: 1;
+        min-width: 240px;
+        padding: 9px 12px;
+        border-radius: 8px;
+        border: 1px solid var(--hairline-color);
+        background: var(--body-bg);
+        color: var(--body-fg);
+    }
+
+    .audit-search button,
+    .audit-search a {
+        padding: 9px 14px;
+        border-radius: 8px;
+        border: none;
+        text-decoration: none;
+        cursor: pointer;
+        font-size: 13px;
+    }
+
+    .audit-search button {
+        background: var(--button-bg);
+        color: var(--button-fg);
+    }
+
+    .audit-search a {
+        background: var(--body-bg);
+        color: var(--link-fg);
+        border: 1px solid var(--hairline-color);
+    }
+
+    .audit-table-wrapper {
+        background: var(--darkened-bg);
+        border: 1px solid var(--hairline-color);
+        border-radius: 14px;
+        overflow: hidden;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    }
+
+    .audit-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .audit-table th,
+    .audit-table td {
+        padding: 12px 14px;
+        border-bottom: 1px solid var(--hairline-color);
+        text-align: left;
+        vertical-align: top;
+        font-size: 13px;
+        line-height: 1.45;
+    }
+
+    .audit-table th {
+        color: var(--body-quiet-color);
+        font-weight: 700;
+        background: var(--body-bg);
+        white-space: nowrap;
+    }
+
+    .audit-table tr:last-child td {
+        border-bottom: none;
+    }
+
+    .audit-action {
+        font-weight: 700;
+        color: var(--body-fg);
+    }
+
+    .audit-details {
+        max-width: 420px;
+        word-break: break-word;
+    }
+
+    .empty-message {
+        padding: 20px;
+        background: var(--darkened-bg);
+        border: 1px solid var(--hairline-color);
+        border-radius: 14px;
+    }
+
+    @media (max-width: 900px) {
+        .audit-search {
+            display: block;
+        }
+
+        .audit-search input {
+            width: 100%;
+            box-sizing: border-box;
+            margin-bottom: 10px;
+        }
+
+        .audit-table-wrapper {
+            overflow-x: auto;
+        }
+
+        .audit-table {
+            min-width: 850px;
+        }
+    }
+</style>
+{% endblock %}
+
+
+{% block content %}
+<div class="audit-page">
+
+    <div class="audit-header">
+        <h1>Действия пользователей</h1>
+
+        <a href="{% url 'admin:index' %}" class="audit-back-link">
+            Назад в админку
+        </a>
+    </div>
+
+    <form method="get" class="audit-search">
+        <input
+            type="text"
+            name="q"
+            value="{{ search_query }}"
+            placeholder="Поиск по пользователю, email, действию, сущности или деталям"
+        >
+
+        <button type="submit">
+            Найти
+        </button>
+
+        {% if search_query %}
+            <a href="{% url 'admin:audit_logs_panel' %}">
+                Сбросить
+            </a>
+        {% endif %}
+    </form>
+
+    {% if audit_logs %}
+        <div class="audit-table-wrapper">
+            <table class="audit-table">
+                <thead>
+                    <tr>
+                        <th>Дата</th>
+                        <th>Пользователь</th>
+                        <th>Действие</th>
+                        <th>Сущность</th>
+                        <th>ID</th>
+                        <th>Детали</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for log in audit_logs %}
+                        <tr>
+                            <td>{{ log.created_at|date:"d.m.Y H:i:s" }}</td>
+
+                            <td>
+                                {% if log.user %}
+                                    {{ log.user }}
+                                {% else %}
+                                    Гость
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                <span class="audit-action">{{ log.action }}</span>
+                            </td>
+
+                            <td>{{ log.entity }}</td>
+
+                            <td>
+                                {% if log.entity_id %}
+                                    {{ log.entity_id }}
+                                {% else %}
+                                    —
+                                {% endif %}
+                            </td>
+
+                            <td class="audit-details">
+                                {% if log.details %}
+                                    {{ log.details }}
+                                {% else %}
+                                    —
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="empty-message">
+            По вашему запросу ничего не найдено.
+        </div>
+    {% endif %}
+
+</div>
+{% endblock %}

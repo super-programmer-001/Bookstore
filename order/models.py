@@ -50,61 +50,61 @@ class Order(models.Model):
         max_length=20,
         choices=DELIVERY_CHOICES,
         blank=True,
-        null=True,
+        default="",
         verbose_name="Способ получения"
     )
     pickup_type = models.CharField(
         max_length=20,
         choices=PICKUP_TYPE_CHOICES,
         blank=True,
-        null=True,
+        default="",
         verbose_name="Тип самовывоза"
     )
     pickup_location = models.CharField(
         max_length=255,
         blank=True,
-        null=True,
+        default="",
         verbose_name="Точка получения"
     )
     street_house = models.CharField(
         max_length=255,
         blank=True,
-        null=True,
+        default="",
         verbose_name="Улица и номер дома"
     )
     apartment = models.CharField(
         max_length=50,
         blank=True,
-        null=True,
+        default="",
         verbose_name="Квартира"
     )
     courier_comment = models.TextField(
         blank=True,
-        null=True,
+        default="",
         verbose_name="Комментарий для курьера"
     )
     payment_method = models.CharField(
         max_length=20,
         choices=PAYMENT_CHOICES,
         blank=True,
-        null=True,
+        default="",
         verbose_name="Способ оплаты"
     )
     full_name = models.CharField(
         max_length=255,
         blank=True,
-        null=True,
+        default="",
         verbose_name="ФИО"
     )
     email = models.EmailField(
         blank=True,
-        null=True,
+        default="",
         verbose_name="Электронная почта"
     )
     phone = models.CharField(
         max_length=30,
         blank=True,
-        null=True,
+        default="",
         verbose_name="Телефон"
     )
     total_quantity = models.PositiveIntegerField(
@@ -120,7 +120,7 @@ class Order(models.Model):
     promo_code = models.CharField(
         max_length=50,
         blank=True,
-        null=True,
+        default="",
         verbose_name="Промокод"
     )
 
